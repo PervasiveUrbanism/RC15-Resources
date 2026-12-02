@@ -15,18 +15,6 @@ You do **not** need to learn everything here. Choose what you would like to inve
 
 Not sure yet? **Start with a topic that interests you**, even if it uses software you have never opened. Each resource should tell you what it involves; more advanced examples can serve as inspiration before you are ready to build them.
 
-### What kind of resource am I opening?
-
-| Type | What to expect |
-| --- | --- |
-| **Guided tutorial** | Explanations and a practical sequence you can follow and adapt |
-| **Notebook** | Explanations and executable code, usually with data or visual outputs |
-| **Example project or patch** | Existing files to inspect and experiment with; may not include step-by-step teaching |
-| **Collection** | Several related examples; choose the one relevant to your question |
-| **Draft or testing pending** | Useful material still undergoing editorial review or technical verification |
-
-These descriptions indicate the **format**, not a guarantee of compatibility. Some older examples need particular software versions, dependencies or file paths. Check each resource's README before starting.
-
 ## Browse by topic
 
 The illustrated catalogue below remains the complete reference. Browse by subject if you already know what you need, or use the [software indexes](#browse-by-software) to find examples that use a particular application. Click a thumbnail or title to open a resource.
@@ -77,6 +65,7 @@ Project images and notebook plots provide visual references; labelled workflow d
 
 | Preview | Tutorial / collection | What you will find |
 | --- | --- | --- |
+| <a href="tutorials/ai-and-research-methods/exploring-qgis-with-ai/README.md"><img src="tutorials/ai-and-research-methods/exploring-qgis-with-ai/assets/images/ICON%20ROUND.png" width="120" alt="Exploring QGIS with AI tutorial icon"></a> | [Exploring QGIS with AI: From Open Data to Spatial Analysis](tutorials/ai-and-research-methods/exploring-qgis-with-ai/README.md) | Find and assess Berlin open data through ChatGPT, connect Codex to QGIS through MCP and map tree species. Illustrated, tested Windows workflow. |
 | <a href="tutorials/ai-and-research-methods/choosing-colours-with-ai/README.md"><img src="tutorials/ai-and-research-methods/choosing-colours-with-ai/images/Round%20Icon.png" width="120" alt="Choosing Colours with AI tutorial icon"></a> | [Choosing Colours with AI](tutorials/ai-and-research-methods/choosing-colours-with-ai/README.md) | Explore colour systems and Sanzo Wada, adapt a colour assistant using shared reference files, and test palettes for maps and Rhino materials. |
 | <a href="tutorials/ai-and-research-methods/image-segmentation-with-codex/README.md"><img src="tutorials/ai-and-research-methods/image-segmentation-with-codex/images/Round%20Icon.png" width="120" alt="Image Segmentation with AI tutorial icon"></a> | [Image Segmentation with AI: Build Your Own Tool with Codex](tutorials/ai-and-research-methods/image-segmentation-with-codex/README.md) | Create and refine an image-segmentation tool through Codex prompts, then explore pretrained pose, depth, audio and text models. |
 | — | [The Contested Public Space: Building a Multi-Agent Urban Research Laboratory](tutorials/ai-and-research-methods/urban-jury/README.md) | Use Codex, LiteLLM and Gradio to develop a transparent AI jury for Tempelhofer Feld; test debate structures, evidence, source verification and reproducibility. |
@@ -141,12 +130,18 @@ Use GitHub's **Code > Download ZIP**, or clone this repository, to obtain exampl
 
 Some series span multiple topics and tools; related topic pages link to them without duplicating files.
 
-## Maintaining the library
+## Small print
 
-See the [editorial backlog and tutorial wishlist](EDITORIAL_BACKLOG.md) for the review checklist, provisional effort assessments and planned improvements. This is a working document for developing the library one tutorial at a time.
+### Maintaining the library
 
-## Adding a resource
+The library is developed incrementally. The [editorial backlog and tutorial wishlist](EDITORIAL_BACKLOG.md) records planned improvements, review priorities and resources still awaiting verification.
 
-See [CONTRIBUTING.md](CONTRIBUTING.md) for the folder convention and tutorial checklist, and the [Editorial Guidelines](EDITORIAL_GUIDELINES.md) for writing, structure and review.
+### Adding a resource
 
-Much of the writing in this library was drafted with AI. The text has been rewritten, revised and cross-checked over several rounds, and every exercise has been tried by a person in the software or setting it was designed for. The brain slug gets a small cameo for its part in the drafting. <img src=".github/brain-slug.svg" width="24" alt="Brain slug, a nod to AI assistance">
+See [CONTRIBUTING.md](CONTRIBUTING.md) for the folder conventions and tutorial checklist, and the [Editorial Guidelines](EDITORIAL_GUIDELINES.md) for writing, structure and review.
+
+### AI disclosure
+
+AI tools have helped research, plan, draft and revise parts of this library, including its tutorials and code examples. The material is developed through discussion, repeated editorial revision and practical investigation rather than simply publishing generated output.
+
+The brain slug gets a small cameo for its part in the drafting. <img src=".github/brain-slug.svg" width="24" alt="Brain slug, a nod to AI assistance">
