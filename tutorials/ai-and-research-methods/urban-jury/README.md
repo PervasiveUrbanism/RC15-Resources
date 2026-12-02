@@ -72,7 +72,7 @@ Follow Prompt 1 and then Prompt 2 as a **planning conversation**. Only Prompt 3 
 
 ![Codex project folder](images/02-codex-project.png)
 
-*Existing screenshot of the Codex project setup; interface details may vary between versions.*
+ *Screenshot of the Codex project setup; interface details may vary between versions.*
 
 **Prompt 1 — Discuss the project**
 
@@ -131,6 +131,9 @@ An API call is different from using the ChatGPT application with a continuing co
 ```
 
 The second request does not contain the first message. To create a continuing conversation, **our Python programme must save relevant messages and explicitly send them back with each new API call**. This becomes essential when we give different agents separate histories. The example illustrates request isolation; a model's exact wording may differ.
+
+<!— @ChatGPT: add one more Paragraph : explain that the prompts are also ChatGPT generated. There is an strange thing: typically it makes sense to discuss your project first in gpt chat. That helps to develop what if should do, and the development stages as well as the prompts to guide codex in a structured way. 
+More advanced users can save their projects on GitHub and roll back if something went wrong…—> 
 
 ### Explain — Start an experiment log
 
@@ -255,6 +258,7 @@ An agent's challenge is only useful if we can also examine the basis for it.
 ### Explain — Is the conversation meaningful?
 
 A polished debate may merely perform disagreement. Look for specific objections, new questions and revisions grounded in reasons, not courteous repetition.
+<!— @ChatGPT: not so meaningful , it seems superficial. But that is fine, since it’s just the model training memory that is being used. Keep that in mind if you think it too much small talk and repetition —> 
 
 **Before continuing:** Open a saved Round 2 response and locate the exact preceding-round snapshot supplied to that agent. If you cannot do so, ask Codex to repair the logging before adding the interface.
 
