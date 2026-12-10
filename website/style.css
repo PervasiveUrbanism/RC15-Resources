@@ -54,8 +54,49 @@ article .codehilite pre { margin: 0; }
   article pre, article .codehilite pre { padding: .8rem; }
   article pre code { font-size: .8rem; }
 }
-.dark article pre, .dark article .codehilite pre {
-  background: #272727;
-  color: #eee;
-  border-color: #3a3a3a;
+
+/* Dark editorial palette; retain light code panels in both modes. */
+html.dark {
+  color-scheme: dark;
+  --paper:#111111; --ink:#eae8e3; --stone:#343434; --red:#e46b5c;
+  --background:#111111; --foreground:#eae8e3;
+  --card:#181818; --card-foreground:#eae8e3;
+  --popover:#242424; --popover-foreground:#eae8e3;
+  --primary:#eae8e3; --primary-foreground:#111111;
+  --secondary:#242424; --secondary-foreground:#eae8e3;
+  --muted:#242424; --muted-foreground:#b6b2ac;
+  --accent:#303030; --accent-foreground:#eae8e3;
+  --border:#343434; --input:#404040; --ring:#e46b5c;
+  --sidebar:#151515; --sidebar-foreground:#eae8e3;
+  --sidebar-primary:#e46b5c; --sidebar-primary-foreground:#111111;
+  --sidebar-accent:#242424; --sidebar-accent-foreground:#eae8e3;
+  --sidebar-border:#343434; --sidebar-ring:#e46b5c;
+  --surface:#242424; --surface-foreground:#eae8e3;
+}
+.dark .meta,.dark .resource p {color:#b6b2ac;}
+.dark article pre,.dark article .codehilite pre {
+  background:#f0f0ee; color:#252525; border-color:#dededb;
+  color-scheme:light;
+}
+article:has(.topic-grid) {max-width:960px;}
+article:has(.topic-grid) #page-header h1 {
+  font-size:clamp(2.5rem,5vw,4.25rem);
+  font-weight:600; line-height:1.04; letter-spacing:-.065em;
+}
+article:has(.topic-grid) .eyebrow {margin-top:1.6rem;letter-spacing:.16em;}
+article:has(.topic-grid) .intro {font-size:clamp(1.25rem,2.5vw,1.8rem); max-width:39ch;}
+.topic-grid {gap:0 2rem;}
+.topic {padding:1.4rem 0; min-height:124px; gap:1.2rem;}
+.topic img {width:96px!important;height:96px!important;flex-basis:96px;}
+.topic>div,.resource>div {min-width:0;}
+.topic h3 {font-size:1.1rem!important; font-weight:500;}
+.resource {padding:1.4rem 0;}
+.resource img,.resource .placeholder {width:88px!important;height:88px!important;flex-basis:88px;}
+.resource h3 {font-weight:500;}
+.topic:focus-visible,.resource:focus-visible,.software-links a:focus-visible {outline:2px solid var(--red);outline-offset:4px;}
+@media(max-width:680px){
+  .topic-grid,.resource-grid{grid-template-columns:1fr;}
+  .topic{min-height:104px;padding:1rem 0;gap:1rem;}
+  .topic img,.resource img,.resource .placeholder {width:76px!important;height:76px!important;flex-basis:76px;}
+  article:has(.topic-grid) #page-header h1{font-size:2.65rem;}
 }
