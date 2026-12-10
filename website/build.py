@@ -92,6 +92,6 @@ for name in sorted(PILOT):
     text=''.join(chunks)
     text += '\n\n---\n\n[View original on GitHub]('+BASE+readme.relative_to(ROOT).as_posix()+')\n'
     put(origin+'/index.md',text)
-shutil.copyfile(ROOT/'website'/'style.css', OUT/'style.css')
+shutil.copyfile(ROOT/'website'/'style.css', OUT/'rc15-library-v3.css')
 shutil.copyfile(ROOT/'website'/'theme-default.js', OUT/'theme-default.js')
 print(f'Staged {sum(map(len,catalogue.values()))} catalogue entries; {len(PILOT)} tutorials.')
