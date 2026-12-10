@@ -269,9 +269,19 @@ The challenge is not simply to produce an attractive image. Each graphic decisio
 
 **Exercise:** Export four related symbols from Rhino, assign them to the four `p_id_count` classes, and produce two map versions: one emphasising data legibility, the other exploring a more experimental pattern. Include a legend and a short explanation of what the symbols represent.
 
+(@ChatGPT: offer this page as insiration: 
+
+https://gridplayground.com/
+
+insert this image: random-system-449502-1024x768.png
+
+)
+
 ## Beyond Standard Cartography
 
 The custom SVG exercise demonstrates how a map can move beyond conventional colour ramps and proportional dots. Repetition, rotation and overlapping geometry can create unexpected visual relationships, but they also raise questions about legibility and interpretation. Compare your own results with the graphic references below. Which approaches could help communicate a spatial pattern, and which might obscure it?
+
+(@ChatGPT: be open: these maps transform a scientlfic map into smeting more absrtact and artititc. easy to say, but not so easy to do. this might be the case whert you would be better off in illustrator as opposed to fighting qgis whert you migt get to the boudaries of waht the software can do... )
 
 Here are a few references for further experimentation:
 
