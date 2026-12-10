@@ -1,0 +1,22 @@
+name: RC15 website prototype
+on:
+  push:
+    branches: [website-prototype]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r website/requirements.txt
+      - run: python website/build.py
+      - run: mkdocs build --config-file website/mkdocs.yml
+      - uses: actions/upload-artifact@v4
+        with:
+          name: rc15-website-preview
+          path: website/preview/

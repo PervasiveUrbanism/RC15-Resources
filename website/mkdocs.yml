@@ -1,0 +1,32 @@
+site_name: RC15 Resources
+site_description: A teaching library for Pervasive Urbanism at the Bartlett
+site_url: https://pervasiveurbanism.github.io/RC15-Resources/
+repo_url: https://github.com/PervasiveUrbanism/RC15-Resources
+docs_dir: staged
+site_dir: preview
+use_directory_urls: false
+theme:
+  name: shadcn
+  show_title: true
+  show_stargazers: false
+  accent: "oklch(55% 0.15 30)"
+nav:
+  - Library: index.md
+  - Mapping and spatial analysis:
+      - Collection: mapping.md
+      - Investigating Cities from Space: tutorials/mapping-and-spatial-analysis/investigating-cities-from-space/index.md
+      - Heatmaps in QGIS: tutorials/mapping-and-spatial-analysis/heatmaps/index.md
+      - Mapbox Basemaps in QGIS: tutorials/mapping-and-spatial-analysis/mapbox-basemaps/index.md
+extra_css:
+  - style.css
+markdown_extensions:
+  - admonition
+  - attr_list
+  - def_list
+  - footnotes
+  - tables
+  - fenced_code
+  - toc:
+      permalink: true
+plugins:
+  - search
