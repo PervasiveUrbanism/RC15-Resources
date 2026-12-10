@@ -17,3 +17,45 @@ h2 { margin-top:2.5rem; padding-top:1rem; border-top:1px solid var(--stone); }
 .software-links { display:flex;flex-wrap:wrap;gap:.7rem 1.4rem; }
 .software-links a { color:var(--ink); border-bottom:1px solid var(--red); text-decoration:none; }
 @media(max-width:680px){.topic-grid,.resource-grid{grid-template-columns:1fr}.topic img,.resource img,.placeholder{width:64px!important;height:64px!important;flex-basis:64px}.intro{font-size:1.5rem}}
+
+/* Code examples must occupy their full height in the reading flow. */
+article pre, article .codehilite pre {
+  box-sizing: border-box;
+  display: block;
+  max-width: 100%;
+  max-height: none;
+  height: auto;
+  overflow-x: auto;
+  overflow-y: hidden;
+  white-space: pre;
+  background: #f0f0ee;
+  color: #252525;
+  border: 1px solid #e4e4e1;
+  border-radius: 6px;
+  padding: 1rem;
+  margin: 1.25rem 0;
+  -webkit-overflow-scrolling: touch;
+}
+article pre code {
+  display: block;
+  width: max-content;
+  min-width: 100%;
+  font-size: .875rem;
+  line-height: 1.6;
+  white-space: pre;
+  background: transparent;
+  color: inherit;
+  position: static;
+  padding: 0;
+}
+article .codehilite { min-width: 0; max-width: 100%; }
+article .codehilite pre { margin: 0; }
+@media (max-width: 680px) {
+  article pre, article .codehilite pre { padding: .8rem; }
+  article pre code { font-size: .8rem; }
+}
+.dark article pre, .dark article .codehilite pre {
+  background: #272727;
+  color: #eee;
+  border-color: #3a3a3a;
+}
