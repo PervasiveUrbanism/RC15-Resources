@@ -51,7 +51,7 @@ def card(item, origin):
         thumb = f'<img loading="lazy" src="{esc(quote(url,safe="/"))}" alt="">'
     else: thumb = '<span class="placeholder" aria-hidden="true">RC</span>'
     return f'<a class="resource" href="{esc(href)}">{thumb}<div><h3>{esc(title)}</h3><p>{esc(desc)}</p></div></a>'
-home = ['# RC15 Resources', '<div class="eyebrow">PERVASIVE URBANISM · THE BARTLETT</div>', '<div class="intro">A teaching library of computational methods, tutorials and experiments in architecture and urban design.</div>', 'Choose a subject, explore a method or return to a reference when a project demands it.', '## Explore the library', '<div class="topic-grid">']
+home = ['# RC15 Resources', '<nav class="library-nav" aria-label="Library navigation"><a href="#explore-the-library">Library</a><a href="#browse-by-software">Software</a><button type="button" onclick="onSearchBarClick(event)" aria-haspopup="dialog" aria-controls="search-dialog">Search</button><a href="#about">About</a></nav>', '<div class="eyebrow">PERVASIVE URBANISM · THE BARTLETT</div>', '<div class="intro">A teaching library of computational methods, tutorials and experiments in architecture and urban design.</div>', 'Choose a subject, explore a method or return to a reference when a project demands it.', '## Explore the library', '<div class="topic-grid">']
 for i,(name,items) in enumerate(catalogue.items()):
     url = 'mapping.html' if name==MAPPING else BASE + quote(items[0][1].rsplit('/',2)[0]+'/README.md',safe='/')
     image = next((x[3] for x in items if x[3] and asset(x[3])), None)

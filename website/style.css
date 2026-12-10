@@ -100,3 +100,69 @@ article:has(.topic-grid) .intro {font-size:clamp(1.25rem,2.5vw,1.8rem); max-widt
   .topic img,.resource img,.resource .placeholder {width:76px!important;height:76px!important;flex-basis:76px;}
   article:has(.topic-grid) #page-header h1{font-size:2.65rem;}
 }
+
+/* Library mode: a spacious catalogue, independent of the reading layout. */
+body:has(.library-nav) [data-slot="sidebar-wrapper"] {
+  display:block; max-width:none; width:100%; padding:0; margin:0;
+}
+body:has(.library-nav) [data-slot="sidebar"],
+body:has(.library-nav) [data-slot="docs"] > div:has(> #toc),
+body:has(.library-nav) #page-header > div,
+body:has(.library-nav) article + div,
+body:has(.library-nav) #menu-button {display:none!important;}
+body:has(.library-nav) header {border-bottom:1px solid var(--stone);}
+body:has(.library-nav) header a:has(> h1) {display:flex!important;}
+body:has(.library-nav) header button[onclick="onSearchBarClick(event)"] {display:none!important;}
+body:has(.library-nav) header div:has(#search-dialog) {display:flex;}
+body:has(.library-nav) #search-dialog {width:min(92vw,32rem);max-width:calc(100vw - 2rem);}
+body:has(.library-nav) #search-dialog > div {width:100%;}
+body:has(.library-nav) article {
+  width:100%; max-width:1200px; margin:0 auto;
+  padding:clamp(2rem,5vw,5rem) clamp(1.25rem,5vw,4.5rem);
+  box-sizing:border-box;
+}
+body:has(.library-nav) #page-header h1 {
+  font-size:clamp(3rem,6.8vw,6rem);font-weight:500;line-height:1.04;letter-spacing:-.065em;
+}
+.library-nav {
+  display:flex;align-items:center;flex-wrap:wrap;gap:1rem 2rem;
+  border-bottom:1px solid var(--stone);padding:.8rem 0 1rem;
+  margin:1.5rem 0 2.5rem;
+}
+.library-nav a,.library-nav button {
+  font:inherit;font-size:.95rem;color:var(--ink);background:none;
+  padding:.25rem 0;text-decoration:none;border:0;cursor:pointer;
+}
+.library-nav a:hover,.library-nav button:hover {color:var(--red);}
+.library-nav a:focus-visible,.library-nav button:focus-visible {outline:2px solid var(--red);outline-offset:4px;}
+body:has(.library-nav) article .intro {font-weight:400;max-width:42ch;font-size:clamp(1.35rem,2.8vw,2.1rem);}
+body:has(.library-nav) article h2 {font-weight:500;letter-spacing:-.035em;margin-top:3.5rem;padding-top:1.2rem;scroll-margin-top:5rem;}
+body:has(.library-nav) .topic-grid {grid-template-columns:repeat(4,minmax(0,1fr));gap:0 1.75rem;}
+body:has(.library-nav) .topic {
+  flex-direction:column;align-items:flex-start;justify-content:flex-start;
+  padding:1.75rem 0;gap:1.25rem;min-height:0;
+}
+body:has(.library-nav) .topic img {width:clamp(88px,10vw,144px)!important;height:clamp(88px,10vw,144px)!important;flex-basis:auto;}
+body:has(.library-nav) .topic h3 {font-size:1.12rem!important;line-height:1.35;font-weight:500;}
+body:has(.library-nav) .resource-grid {grid-template-columns:repeat(3,minmax(0,1fr));gap:0 1.75rem;}
+body:has(.library-nav) .resource {flex-direction:column;gap:1rem;padding:1.5rem 0;}
+body:has(.library-nav) .resource img,body:has(.library-nav) .resource .placeholder {width:110px!important;height:110px!important;flex-basis:auto;}
+.dark .topic img[src*="GitHublogo"],.dark .resource img[src*="GitHublogo"] {
+  background:#eae8e3;border-radius:50%;padding:9px;
+}
+@media(max-width:1000px){
+  body:has(.library-nav) .topic-grid {grid-template-columns:repeat(2,minmax(0,1fr));}
+  body:has(.library-nav) .resource-grid {grid-template-columns:repeat(2,minmax(0,1fr));}
+}
+@media(max-width:600px){
+  body:has(.library-nav) article {padding:2rem 1.25rem 3rem;}
+  body:has(.library-nav) #page-header h1 {font-size:clamp(2.65rem,10vw,3.4rem);}
+  .library-nav {gap:.75rem 1.3rem;margin:.8rem 0 1.7rem;}
+  body:has(.library-nav) .topic-grid {gap:0 1.25rem;}
+  body:has(.library-nav) .topic {padding:1.25rem 0;gap:.85rem;}
+  body:has(.library-nav) .topic img {width:96px!important;height:96px!important;}
+  body:has(.library-nav) .topic h3 {font-size:1rem!important;}
+  body:has(.library-nav) .resource-grid {grid-template-columns:1fr;}
+  body:has(.library-nav) .resource {flex-direction:row;}
+  body:has(.library-nav) .resource img,body:has(.library-nav) .resource .placeholder {width:82px!important;height:82px!important;flex-basis:82px;}
+}
