@@ -263,25 +263,27 @@ Here the relationship between the small set of modules and the larger mapped pat
 
 Once the data selects the symbol, experiment with **rotation, line thickness, spacing and repetition**.
 
- A small set of simple SVGs can generate a complex visual field. Compare the outcome with the original heatmap: where does the tile pattern reveal structure, and where does it make the data harder to interpret?
+A small set of simple SVGs can generate a complex visual field. Compare the outcome with the original heatmap: where does the tile pattern reveal structure, and where does it make the data harder to interpret?
 
 The challenge is not simply to produce an attractive image. Each graphic decision should have a legible relationship to the underlying data. If neighbouring symbols merge into continuous lines or shapes, consider whether that visual continuity communicates something meaningful or merely creates an accidental effect.
 
 **Exercise:** Export four related symbols from Rhino, assign them to the four `p_id_count` classes, and produce two map versions: one emphasising data legibility, the other exploring a more experimental pattern. Include a legend and a short explanation of what the symbols represent.
 
-(@ChatGPT: offer this page as insiration: 
+### A reference for generative patterns
 
-https://gridplayground.com/
+For further inspiration, explore [Grid Playground](https://gridplayground.com/). Its experiments with grids and repeated geometric elements offer a useful starting point for thinking about variation, rhythm and the relationship between individual modules and larger patterns.
 
-insert this image: random-system-449502-1024x768.png
+![Generative grid pattern reference](assets/random-system-449502-1024x768.png)
 
-)
+*An example of a generative pattern to consider alongside the Truchet tile experiments.*
 
 ## Beyond Standard Cartography
 
-The custom SVG exercise demonstrates how a map can move beyond conventional colour ramps and proportional dots. Repetition, rotation and overlapping geometry can create unexpected visual relationships, but they also raise questions about legibility and interpretation. Compare your own results with the graphic references below. Which approaches could help communicate a spatial pattern, and which might obscure it?
+The custom SVG exercise takes us towards a different kind of mapping. We begin with a calculated density surface, but through repetition, rotation and geometric abstraction, the result can start to resemble an artwork more than a conventional scientific map. That transformation is interesting precisely because it is difficult: the further we move from familiar mapping conventions, the more carefully we need to consider what the image still tells us about the data.
 
-(@ChatGPT: be open: these maps transform a scientlfic map into smeting more absrtact and artititc. easy to say, but not so easy to do. this might be the case whert you would be better off in illustrator as opposed to fighting qgis whert you migt get to the boudaries of waht the software can do... )
+QGIS is valuable for calculating, sampling and classifying spatial information. It can also produce sophisticated graphics, but not every visual idea is easy to realise through its symbology tools. Sometimes it makes more sense to carry the data-driven structure into **Adobe Illustrator** and develop the composition there, rather than struggle against the limits of QGIS. The challenge is to retain a meaningful connection to the underlying information as the graphic becomes more abstract.
+
+Compare the references below with your own map. Which techniques reveal patterns in the data, and which are primarily visual experiments? Where would you stop working in QGIS and begin refining the composition in Illustrator?
 
 Here are a few references for further experimentation:
 
