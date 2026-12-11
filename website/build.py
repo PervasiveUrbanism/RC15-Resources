@@ -51,18 +51,18 @@ def card(item, origin):
         thumb = f'<img loading="lazy" src="{esc(quote(url,safe="/"))}" alt="">'
     else: thumb = '<span class="placeholder" aria-hidden="true">RC</span>'
     return f'<a class="resource" href="{esc(href)}">{thumb}<div><h3>{esc(title)}</h3><p>{esc(desc)}</p></div></a>'
-home = ['# Atlas of Methods', '<div class="eyebrow">RC15 / PERVASIVE URBANISM</div>', '<div class="intro">An open library of computational methods, tutorials and experiments in architecture and urban design.</div>', '<div class="masthead-credit"><span>The Bartlett · UCL</span><span class="masthead-dot" aria-hidden="true"></span></div>', '<nav class="library-nav" aria-label="Library navigation"><a href="#explore-the-library">Library</a><a href="#browse-by-software">Software</a><button type="button" onclick="onSearchBarClick(event)" aria-haspopup="dialog" aria-controls="search-dialog">Search</button><a href="#about">About</a></nav>', '## Explore the library', '<div class="topic-grid">']
+home = ['# Atlas of Methods', '<div class="eyebrow">RC15 / PERVASIVE URBANISM</div>', '<div class="intro">An open library of computational methods, tutorials and experiments in architecture and urban design.</div>', '<nav class="library-nav" aria-label="Library navigation"><a href="#explore-the-library">Library</a><a href="#browse-by-software">Software</a><button type="button" onclick="onSearchBarClick(event)" aria-haspopup="dialog" aria-controls="search-dialog">Search</button><a href="#about">About</a></nav>', '## Explore the library', '<div class="topic-grid">']
 for i,(name,items) in enumerate(catalogue.items()):
     url = 'mapping.html' if name==MAPPING else BASE + quote(items[0][1].rsplit('/',2)[0]+'/README.md',safe='/')
     image = next((x[3] for x in items if x[3] and asset(x[3])), None)
     thumb = f'<img src="{esc(image)}" alt="">' if image else ''
-    home.append(f'<a class="topic" href="{esc(url)}">{thumb}<div><span class="meta">{len(items)} resources</span><h3>{esc(name)}</h3></div></a>')
+    home.append(f'<a class="topic" href="{esc(url)}">{thumb}<div><h3>{esc(name)}</h3></div></a>')
 home += ['</div>', '## Featured tutorials', '<div class="resource-grid">']
 home += [card(x,'.') for x in catalogue[MAPPING] if is_pilot(x[1])]
 home += ['</div>', '## Browse by software', '<div class="software-links">']
 for name,slug in [('QGIS','qgis'),('Rhino and Grasshopper','rhino-grasshopper'),('vvvv','vvvv'),('Python','python'),('Arduino','arduino'),('Illustrator','illustrator')]:
     home.append(f'<a href="{BASE}software/{slug}.md">{name}</a>')
-home += ['</div>', '## About', 'Atlas of Methods is the permanent teaching library of RC15 (Pervasive Urbanism), developed incrementally. [View the repository](https://github.com/PervasiveUrbanism/RC15-Resources).']
+home += ['</div>', '## About', 'Atlas of Methods is the permanent teaching library of RC15 (Pervasive Urbanism), developed incrementally. [View the repository](https://github.com/PervasiveUrbanism/RC15-Resources).', '<div class="masthead-credit"><span>The Bartlett · UCL</span><span class="masthead-dot" aria-hidden="true"></span></div>']
 put('index.md','\n\n'.join(home))
 mapping = ['# Mapping and spatial analysis','Explore cities through spatial data, mapping and environmental analysis.','<div class="resource-grid">']
 mapping += [card(x,'.') for x in catalogue[MAPPING]]
