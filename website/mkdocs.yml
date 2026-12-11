@@ -1,4 +1,4 @@
-site_name: RC15 Resources
+site_name: Atlas of Methods
 site_description: A teaching library for Pervasive Urbanism at the Bartlett
 site_url: https://pervasiveurbanism.github.io/RC15-Resources/
 repo_url: https://github.com/PervasiveUrbanism/RC15-Resources
@@ -11,14 +11,14 @@ theme:
   show_stargazers: false
   accent: "oklch(55% 0.15 30)"
 nav:
-  - RC15 Resources: index.md
+  - Atlas of Methods: index.md
   - Mapping and spatial analysis:
       - Collection: mapping.md
       - Investigating Cities from Space: tutorials/mapping-and-spatial-analysis/investigating-cities-from-space/index.md
       - Heatmaps in QGIS: tutorials/mapping-and-spatial-analysis/heatmaps/index.md
       - Mapbox Basemaps in QGIS: tutorials/mapping-and-spatial-analysis/mapbox-basemaps/index.md
 extra_css:
-  - rc15-library-v3.css
+  - rc15-library-v4.css
 extra_javascript:
   - theme-default.js
 markdown_extensions:

@@ -51,7 +51,7 @@ def card(item, origin):
         thumb = f'<img loading="lazy" src="{esc(quote(url,safe="/"))}" alt="">'
     else: thumb = '<span class="placeholder" aria-hidden="true">RC</span>'
     return f'<a class="resource" href="{esc(href)}">{thumb}<div><h3>{esc(title)}</h3><p>{esc(desc)}</p></div></a>'
-home = ['# RC15 Resources', '<nav class="library-nav" aria-label="Library navigation"><a href="#explore-the-library">Library</a><a href="#browse-by-software">Software</a><button type="button" onclick="onSearchBarClick(event)" aria-haspopup="dialog" aria-controls="search-dialog">Search</button><a href="#about">About</a></nav>', '<div class="eyebrow">PERVASIVE URBANISM · THE BARTLETT</div>', '<div class="intro">A teaching library of computational methods, tutorials and experiments in architecture and urban design.</div>', 'Choose a subject, explore a method or return to a reference when a project demands it.', '## Explore the library', '<div class="topic-grid">']
+home = ['# Atlas of Methods', '<div class="eyebrow">RC15 / PERVASIVE URBANISM</div>', '<div class="intro">An open library of computational methods, tutorials and experiments in architecture and urban design.</div>', '<div class="masthead-credit"><span>The Bartlett · UCL</span><span class="masthead-dot" aria-hidden="true"></span></div>', '<nav class="library-nav" aria-label="Library navigation"><a href="#explore-the-library">Library</a><a href="#browse-by-software">Software</a><button type="button" onclick="onSearchBarClick(event)" aria-haspopup="dialog" aria-controls="search-dialog">Search</button><a href="#about">About</a></nav>', '## Explore the library', '<div class="topic-grid">']
 for i,(name,items) in enumerate(catalogue.items()):
     url = 'mapping.html' if name==MAPPING else BASE + quote(items[0][1].rsplit('/',2)[0]+'/README.md',safe='/')
     image = next((x[3] for x in items if x[3] and asset(x[3])), None)
@@ -62,7 +62,7 @@ home += [card(x,'.') for x in catalogue[MAPPING] if is_pilot(x[1])]
 home += ['</div>', '## Browse by software', '<div class="software-links">']
 for name,slug in [('QGIS','qgis'),('Rhino and Grasshopper','rhino-grasshopper'),('vvvv','vvvv'),('Python','python'),('Arduino','arduino'),('Illustrator','illustrator')]:
     home.append(f'<a href="{BASE}software/{slug}.md">{name}</a>')
-home += ['</div>', '## About', 'RC15 Resources is a permanent teaching library, developed incrementally. [View the repository](https://github.com/PervasiveUrbanism/RC15-Resources).']
+home += ['</div>', '## About', 'Atlas of Methods is the permanent teaching library of RC15 (Pervasive Urbanism), developed incrementally. [View the repository](https://github.com/PervasiveUrbanism/RC15-Resources).']
 put('index.md','\n\n'.join(home))
 mapping = ['# Mapping and spatial analysis','Explore cities through spatial data, mapping and environmental analysis.','<div class="resource-grid">']
 mapping += [card(x,'.') for x in catalogue[MAPPING]]
@@ -92,6 +92,6 @@ for name in sorted(PILOT):
     text=''.join(chunks)
     text += '\n\n---\n\n[View original on GitHub]('+BASE+readme.relative_to(ROOT).as_posix()+')\n'
     put(origin+'/index.md',text)
-shutil.copyfile(ROOT/'website'/'style.css', OUT/'rc15-library-v3.css')
+shutil.copyfile(ROOT/'website'/'style.css', OUT/'rc15-library-v4.css')
 shutil.copyfile(ROOT/'website'/'theme-default.js', OUT/'theme-default.js')
 print(f'Staged {sum(map(len,catalogue.values()))} catalogue entries; {len(PILOT)} tutorials.')
