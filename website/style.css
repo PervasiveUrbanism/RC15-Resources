@@ -184,3 +184,6 @@ body:has(.library-nav) article > div:has(#page-header) {display:none!important;}
 body:has(.library-nav) article .eyebrow {margin:0 0 .75rem;}
 body:has(.library-nav) article .atlas-title {font-size:clamp(2.6rem,5.2vw,4.5rem);font-weight:400;letter-spacing:-.045em;line-height:1.08;margin:0 0 1.3rem!important;}
 @media(max-width:600px){body:has(.library-nav) article .atlas-title {font-size:clamp(2.25rem,9vw,3rem);}}
+
+/* Consistent circular chapter illustrations; original tutorial figures are unchanged. */
+body:has(.library-nav) .topic img {border-radius:50%;object-fit:cover;}

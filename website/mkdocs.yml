@@ -12,13 +12,58 @@ theme:
   accent: "oklch(55% 0.15 30)"
 nav:
   - Atlas of Methods: index.md
-  - Mapping and spatial analysis:
+  - "Mapping and spatial analysis":
       - Collection: mapping.md
-      - Investigating Cities from Space: tutorials/mapping-and-spatial-analysis/investigating-cities-from-space/index.md
-      - Heatmaps in QGIS: tutorials/mapping-and-spatial-analysis/heatmaps/index.md
-      - Mapbox Basemaps in QGIS: tutorials/mapping-and-spatial-analysis/mapbox-basemaps/index.md
+      - "Investigating Cities from Space": tutorials/mapping-and-spatial-analysis/investigating-cities-from-space/index.md
+      - "Mapbox Basemaps in QGIS": tutorials/mapping-and-spatial-analysis/mapbox-basemaps/index.md
+      - "Heatmaps in QGIS": tutorials/mapping-and-spatial-analysis/heatmaps/index.md
+      - "Network Mapping in QGIS": tutorials/mapping-and-spatial-analysis/network-mapping/index.md
+      - "Terrain Analysis in QGIS: Slope and Accessibility": tutorials/mapping-and-spatial-analysis/terrain-slope-aspect/index.md
+      - "Terrain Analysis in QGIS: Aspect and Sun Orientation": tutorials/mapping-and-spatial-analysis/terrain-slope-aspect/aspect/index.md
+      - "Visibility and Viewshed Analysis": tutorials/mapping-and-spatial-analysis/viewshed-analysis/index.md
+      - "Density Landscapes": tutorials/mapping-and-spatial-analysis/sentiment-landscapes/index.md
+  - "Programming and data access":
+      - Collection: chapters/programming-and-data-access.md
+      - "GitHub Beyond Coding": tutorials/programming-and-data-access/github-beyond-coding/index.md
+      - "File Access in Google Colab": tutorials/programming-and-data-access/file-access-in-google-colab/index.md
+      - "Python Functions and Modules": tutorials/programming-and-data-access/modularise-the-code/index.md
+      - "Mapping Restaurants in Hackney": tutorials/programming-and-data-access/google-api/index.md
+  - "Data analysis and machine learning":
+      - Collection: chapters/data-analysis-and-machine-learning.md
+      - "Introduction to UMAP": tutorials/data-analysis-and-machine-learning/umap/index.md
+      - "GSR to UMAP": tutorials/data-analysis-and-machine-learning/gsr-to-umap/index.md
+      - "Sound Analysis in vvvv": tutorials/data-analysis-and-machine-learning/sound-analysis/index.md
+  - "AI and research methods":
+      - Collection: chapters/ai-and-research-methods.md
+      - "Exploring QGIS with AI: From Open Data to Spatial Analysis": tutorials/ai-and-research-methods/exploring-qgis-with-ai/index.md
+      - "Choosing Colours with AI": tutorials/ai-and-research-methods/choosing-colours-with-ai/index.md
+      - "Image Segmentation with AI: Build Your Own Tool with Codex": tutorials/ai-and-research-methods/image-segmentation-with-codex/index.md
+      - "The Contested Public Space: Building a Multi-Agent Urban Research Laboratory": tutorials/ai-and-research-methods/urban-jury/index.md
+  - "Geometry and modelling":
+      - Collection: chapters/geometry-and-modelling.md
+      - "Flow Along Surface in Rhino": tutorials/geometry-and-modelling/flow-along-surface/index.md
+      - "Signed Distance Fields": tutorials/geometry-and-modelling/signed-distance-fields/index.md
+      - "Reading Point Clouds": tutorials/geometry-and-modelling/reading-point-clouds/index.md
+      - "Rhino and Grasshopper Import into vvvv": tutorials/geometry-and-modelling/rhino-grasshopper-import/index.md
+  - "Visualisation and rendering":
+      - Collection: chapters/visualisation-and-rendering.md
+      - "Circular Graphs and 2D Export": tutorials/visualisation-and-rendering/circular-graphs/index.md
+      - "Combining 2D and 3D": tutorials/visualisation-and-rendering/combining-2d-and-3d/index.md
+      - "Drawing Fog": tutorials/visualisation-and-rendering/fog/index.md
+      - "vvvv Graphics Fundamentals": tutorials/visualisation-and-rendering/vvvv-graphics-fundamentals/index.md
+      - "vvvv Extended Examples": tutorials/visualisation-and-rendering/vvvv-extended-examples/index.md
+      - "Rhino to Illustrator: Working with Vector Drawings": tutorials/visualisation-and-rendering/rhino-to-illustrator/index.md
+  - "Simulation and agents":
+      - Collection: chapters/simulation-and-agents.md
+      - "Baking SDFs with Particles": tutorials/simulation-and-agents/baking-sdfs-with-particles/index.md
+      - "Rhino and vvvv: Geometry, Particles and Moving People": tutorials/simulation-and-agents/rhino-vvvv-series/index.md
+      - "VL.Fuse: SDFs and Fluid Simulation": tutorials/simulation-and-agents/fuse-simulation-series/index.md
+  - "Physical computing and interaction":
+      - Collection: chapters/physical-computing-and-interaction.md
+      - "Arduino Sensor Input into vvvv": tutorials/physical-computing-and-interaction/arduino-sensor-input/index.md
+      - "LED Control with vvvv and Arduino": tutorials/physical-computing-and-interaction/led-control/index.md
 extra_css:
-  - rc15-library-v5.css
+  - rc15-library-v6.css
 extra_javascript:
   - theme-default.js
 markdown_extensions:
