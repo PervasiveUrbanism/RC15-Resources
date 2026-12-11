@@ -18,7 +18,7 @@ nav:
       - Heatmaps in QGIS: tutorials/mapping-and-spatial-analysis/heatmaps/index.md
       - Mapbox Basemaps in QGIS: tutorials/mapping-and-spatial-analysis/mapbox-basemaps/index.md
 extra_css:
-  - rc15-library-v4.css
+  - rc15-library-v5.css
 extra_javascript:
   - theme-default.js
 markdown_extensions:

@@ -178,3 +178,9 @@ body:has(.library-nav) article .intro {font-size:clamp(1.1rem,1.9vw,1.45rem);max
 body:has(.library-nav) .library-nav {margin:1.5rem 0 1.5rem;}
 body:has(.library-nav) article #explore-the-library {margin-top:1.5rem;border-top:0;padding-top:0;}
 @media(max-width:600px){body:has(.library-nav) #page-header h1 {font-size:clamp(2.25rem,9vw,3rem);}body:has(.library-nav) article .intro {font-size:1.1rem;}body:has(.library-nav) .library-nav {margin:1.25rem 0 1rem;}}
+
+/* Homepage title follows the vermilion editorial label. */
+body:has(.library-nav) article > div:has(#page-header) {display:none!important;}
+body:has(.library-nav) article .eyebrow {margin:0 0 .75rem;}
+body:has(.library-nav) article .atlas-title {font-size:clamp(2.6rem,5.2vw,4.5rem);font-weight:400;letter-spacing:-.045em;line-height:1.08;margin:0 0 1.3rem!important;}
+@media(max-width:600px){body:has(.library-nav) article .atlas-title {font-size:clamp(2.25rem,9vw,3rem);}}

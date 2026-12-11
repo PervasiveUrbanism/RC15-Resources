@@ -51,7 +51,7 @@ def card(item, origin):
         thumb = f'<img loading="lazy" src="{esc(quote(url,safe="/"))}" alt="">'
     else: thumb = '<span class="placeholder" aria-hidden="true">RC</span>'
     return f'<a class="resource" href="{esc(href)}">{thumb}<div><h3>{esc(title)}</h3><p>{esc(desc)}</p></div></a>'
-home = ['# Atlas of Methods', '<div class="eyebrow">RC15 / PERVASIVE URBANISM</div>', '<div class="intro">An open library of computational methods, tutorials and experiments in architecture and urban design.</div>', '<nav class="library-nav" aria-label="Library navigation"><a href="#explore-the-library">Library</a><a href="#browse-by-software">Software</a><button type="button" onclick="onSearchBarClick(event)" aria-haspopup="dialog" aria-controls="search-dialog">Search</button><a href="#about">About</a></nav>', '## Explore the library', '<div class="topic-grid">']
+home = ['# Atlas of Methods', '<div class="eyebrow">RC15 / PERVASIVE URBANISM</div>', '<h1 class="atlas-title">Atlas of Methods</h1>', '<div class="intro">An open library of computational methods, tutorials and experiments in architecture and urban design.</div>', '<nav class="library-nav" aria-label="Library navigation"><a href="#explore-the-library">Library</a><a href="#browse-by-software">Software</a><button type="button" onclick="onSearchBarClick(event)" aria-haspopup="dialog" aria-controls="search-dialog">Search</button><a href="#about">About</a></nav>', '## Explore the library', '<div class="topic-grid">']
 for i,(name,items) in enumerate(catalogue.items()):
     url = 'mapping.html' if name==MAPPING else BASE + quote(items[0][1].rsplit('/',2)[0]+'/README.md',safe='/')
     image = next((x[3] for x in items if x[3] and asset(x[3])), None)
@@ -92,6 +92,6 @@ for name in sorted(PILOT):
     text=''.join(chunks)
     text += '\n\n---\n\n[View original on GitHub]('+BASE+readme.relative_to(ROOT).as_posix()+')\n'
     put(origin+'/index.md',text)
-shutil.copyfile(ROOT/'website'/'style.css', OUT/'rc15-library-v4.css')
+shutil.copyfile(ROOT/'website'/'style.css', OUT/'rc15-library-v5.css')
 shutil.copyfile(ROOT/'website'/'theme-default.js', OUT/'theme-default.js')
 print(f'Staged {sum(map(len,catalogue.values()))} catalogue entries; {len(PILOT)} tutorials.')
