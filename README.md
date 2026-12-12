@@ -2,6 +2,8 @@
 
 A growing library of tutorials, examples and computational workflows for **RC15 — Pervasive Urbanism** at the Bartlett School of Architecture. These resources are intended to remain useful across academic years: you can follow a suggested route, investigate a particular method or return to a reference when a project demands it.
 
+**[Atlas of Methods — browse the online library](https://pervasiveurbanism.github.io/RC15-Resources/)**
+
 ## Where should I start?
 
 You do **not** need to learn everything here. Choose what you would like to investigate or make. The routes below suggest an accessible first step and possible next experiments; they are not mandatory courses.
