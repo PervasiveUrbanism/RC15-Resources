@@ -1,14 +1,12 @@
 # The Contested Public Space
 
+**Level:** Beginner to intermediate  
+**Software:** [Codex](https://openai.com/codex/), Python, [LiteLLM](https://docs.litellm.ai/docs/python_sdk), [Gradio](https://www.gradio.app/docs)  
+**Topic:** AI and research methods
+
 *Building a Multi-Agent Urban Research Laboratory*
 
 [RC15 Resources](../../../README.md) · [AI and research methods](../README.md)
-
-**Level:** Beginner to intermediate  
-**Software:** [Codex](https://openai.com/codex/), Python, [LiteLLM](https://docs.litellm.ai/docs/python_sdk), [Gradio](https://www.gradio.app/docs)  
-**Case study:** Tempelhofer Feld, Berlin  
-**Objective:** Design an **AI-driven autonomous multi-agent research system**, learn how it works and critically evaluate its arguments and evidence.  
-**Verification status (14 November 2026):** Untested. The maintainer corrected the previous status: the Urban Jury / Multi-Agent Research Laboratory has not yet been run end to end. The workflow and generated application require a practical test before they can be described as verified.
 
 > **Build a computational tool, then learn how to question what that tool produces.** The Urban Jury is a research and ideas machine, not an automated architectural designer, a planning authority or a substitute for public participation.
 
@@ -607,3 +605,7 @@ This opens possibilities far beyond the Urban Jury: systems combining spatial an
 ---
 
 <!-- Editorial notes (17 November 2026): The repository includes the Python CLI, discussion coordinator, local Gradio app, tests, development logs and early screenshots; the full Chapters 1–7 workflow remains untested end to end. Three explanatory diagrams have been added; later image references remain placeholders until actual application runs or diagrams are available. Verify the archived aerial image against its proposed Wikimedia source before relying on the credit. Recheck current model/API versions and costs during a fresh practical run. The false referendum statement is a synthetic test fixture. The shared evidence pack contains authored paraphrases, not original source documents. Never commit API credentials. -->
+
+## Practical notes
+
+- Case study: Tempelhofer Feld, Berlin

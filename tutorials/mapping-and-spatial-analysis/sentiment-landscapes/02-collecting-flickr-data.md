@@ -1,5 +1,9 @@
 # 2. Collecting Flickr Data in QGIS
 
+**Level:** Intermediate  
+**Software:** QGIS, Flickr API  
+**Topic:** Mapping and spatial analysis
+
 [← Chapter 1: From Points to Landscapes](01-introduction.md) · [Density Landscapes overview](README.md)
 
 In the introduction, we discussed how thousands of overlapping geographical points can be transformed into a landscape. Our first practical task is to obtain those points.

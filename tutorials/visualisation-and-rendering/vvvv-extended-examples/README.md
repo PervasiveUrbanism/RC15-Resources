@@ -1,12 +1,10 @@
 # vvvv Extended Examples
 
-Part of **RC15 Resources**, the permanent tutorial library for Pervasive Urbanism.
-
+**Level:** Intermediate  
 **Software:** vvvv gamma; some examples use Arduino or Rhino  
-**Format:** Collection of 20 example patches  
-**Software version:** The sampled patches reference vvvv 2024.6.7; current compatibility has not been verified.  
-**Original collection:** Extra 2 - VVVV  
-**Verification status (14 November 2026):** Partially verified in practice, as confirmed by the resource maintainer. The precise scope of practical verification and software versions has not yet been documented; outstanding checks are described below.
+**Topic:** Visualisation and rendering
+
+Part of **RC15 Resources**, the permanent tutorial library for Pervasive Urbanism.
 
 [Browse this topic](../README.md) | [Library home](../../../README.md)
 
@@ -59,3 +57,7 @@ The eight patches below form the most substantial sequence in this collection. T
 These patches use VL.Fuse particle and compute functionality. They could eventually form a separate learning sequence, but are kept here in their original collection for now.
 
 **Further verification:** The patches were not run as part of this editorial review; the maintainer has since confirmed partial practical verification of the collection. Check compatibility, VL.Fuse and other dependencies, external asset paths, data/serial inputs, image exports and simulation behaviour before using them in teaching. See the [editorial backlog](../../../EDITORIAL_BACKLOG.md).
+
+## Practical notes
+
+- Software version: The sampled patches reference vvvv 2024.6.7; current compatibility has not been verified.

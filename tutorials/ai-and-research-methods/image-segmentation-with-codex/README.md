@@ -1,14 +1,12 @@
 # Image Segmentation with AI: Build Your Own Tool with Codex
 
+**Level:** Beginner, with basic familiarity with files and folders  
+**Software:** [Codex](https://openai.com/codex/), Python and a web browser  
+**Topic:** AI and research methods
+
 *Turn a photograph into a map of its contents, then explore what else pretrained AI models can reveal.*
 
 [RC15 Resources](../../../README.md) · [AI and research methods](../README.md)
-
-**Level:** Beginner, with basic familiarity with files and folders  
-**Software:** [Codex](https://openai.com/codex/), Python and a web browser  
-**Time:** Approximately 30–60 minutes for a first experiment; installing packages and downloading a model may take longer  
-**You will learn:** How to brief an AI coding agent, use a pretrained model, test an application and assess the reliability of its output.
-**Verification status (14 November 2026):** Verified in practice, as confirmed by the resource maintainer. This records practical use, not a new independent end-to-end test; software versions and verification scope have not been documented.
 
 Imagine photographing a public square and asking a computer to distinguish the sky, trees, buildings and ground. Rather than describing the whole photograph with a sentence, we want a new image in which each pixel is assigned to a category. This is **semantic image segmentation**.
 

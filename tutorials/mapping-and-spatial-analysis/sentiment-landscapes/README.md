@@ -1,5 +1,9 @@
 # Density Landscapes
 
+**Level:** Intermediate  
+**Software:** QGIS, Rhino/Grasshopper with Heron, Adobe Illustrator  
+**Topic:** Mapping and spatial analysis
+
 [Mapping and spatial analysis](../README.md) · [RC15 Resources](../../../README.md)
 
 Turn geographical observations into an artificial landscape. This tutorial explains a **transferable method**: collect or import point data, count observations within a grid, use the values to construct a three-dimensional surface, and develop a drawing that makes the spatial pattern legible.
@@ -9,11 +13,6 @@ Turn geographical observations into an artificial landscape. This tutorial expla
 *An example from the archived project. Your landscape will differ according to your data, study area, grid and height mapping.*
 
 We use geolocated Flickr photographs in London as an example, but the method can be adapted to other datasets with suitable locations and numerical values. The aim is **not to reproduce this particular image or dataset**, but to learn how data can become a spatial representation.
-
-**Software:** QGIS, Rhino/Grasshopper with Heron, Adobe Illustrator  
-**Prerequisites:** Familiarity with QGIS layers and basic Grasshopper definitions  
-**Format:** Five connected chapters, with example project files and an earlier technical reference  
-**Verification:** Partially verified in practice (confirmed by the maintainer on 14 November 2026). Complete reproducibility of the archived multi-application project and its external dependencies has not been established.
 
 ## Follow the method
 
@@ -62,3 +61,7 @@ QGIS and Grasshopper may require manual relinking of source paths. The QGIS proj
 Repeated assets in separate source folders are retained to preserve references. Git does not store the empty `Illustrator/1x/` directory; the empty `assets/greater-london-latest.osm/` directory is recreated when restoring its omitted file.
 
 Third-party data and imagery licences and credits remain to be established. Filenames indicate OpenStreetMap and Flickr inputs; review actual attribution and reuse terms. This README grants no additional licence.
+
+## Practical notes
+
+- Prerequisites: Familiarity with QGIS layers and basic Grasshopper definitions

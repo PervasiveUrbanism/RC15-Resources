@@ -1,5 +1,9 @@
 # Obtain a Google Maps Platform API key
 
+**Level:** Beginner  
+**Software:** Google Cloud Console, Google Places API (New), Google Maps Static API  
+**Topic:** Programming and data access
+
 This short setup accompanies [Mapping Restaurants in Hackney](README.md). It uses **Google Places API (New)** to retrieve restaurant information and **Google Maps Static API** to draw the results on a Google map.
 
 ## 1. Create a project and enable the two services

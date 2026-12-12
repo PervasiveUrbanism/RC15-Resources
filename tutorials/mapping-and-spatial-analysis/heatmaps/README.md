@@ -1,12 +1,10 @@
 # Heatmaps in QGIS
 
-Part of **RC15 Resources**, the permanent teaching library for Pervasive Urbanism.
-
+**Level:** Beginner to intermediate  
 **Software:** QGIS  
-**Format:** Written tutorial  
-**Software versions:** Exact version used in practice not yet recorded  
-**Verification status (14 November 2026):** Workflow verified in practice, as confirmed by the resource maintainer. This records practical use rather than a new independent test; exact software versions have not yet been documented.  
-**Original collection:** Extra 07 - Heatmaps
+**Topic:** Mapping and spatial analysis
+
+Part of **RC15 Resources**, the permanent teaching library for Pervasive Urbanism.
 
 [Browse this topic](../README.md) | [Library home](../../../README.md)
 
@@ -295,7 +293,6 @@ Here are a few references for further experimentation:
 
 ![Example 4](assets/165bcdc1f5bfef7d4967916e948f300d.jpg)
 
+## Practical notes
 
-
-
-
+- Software versions: Exact version used in practice not yet recorded

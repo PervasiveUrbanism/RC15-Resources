@@ -1,12 +1,10 @@
 # Rhino and Grasshopper Import into vvvv
 
-Part of **RC15 Resources**, the permanent tutorial library for Pervasive Urbanism.
-
+**Level:** Intermediate  
 **Software:** Rhino, Grasshopper, vvvv gamma  
-**Format:** Three example patches with Rhino and Grasshopper files  
-**Software version:** The vvvv patches reference 2025.7.1; compatibility and dependencies have not been verified in a current installation.  
-**Original collection:** Extra 14 - GH and Rhino Import  
-**Verification status (14 November 2026):** Partially verified in practice, as confirmed by the resource maintainer. Exact coverage of the three patches and Rhino/Grasshopper connection, file paths, frame exports and current-version compatibility remain to be confirmed.
+**Topic:** Geometry and modelling
+
+Part of **RC15 Resources**, the permanent tutorial library for Pervasive Urbanism.
 
 [Browse this topic](../README.md) | [Library home](../../../README.md)
 
@@ -29,3 +27,7 @@ Download the relevant files together and check any file paths in the patches aga
 Try changing the source geometry in Rhino or Grasshopper and observing what happens in vvvv. For the animation example, inspect the frame-writing path and settings before exporting a sequence.
 
 **Further desktop review:** The maintainer confirms partial practical verification. The precise Rhino/Grasshopper connection, dependencies, file paths, frame export and compatibility with current vvvv versions still require documentation or testing. See the [editorial backlog](../../../EDITORIAL_BACKLOG.md).
+
+## Practical notes
+
+- Software version: The vvvv patches reference 2025.7.1; compatibility and dependencies have not been verified in a current installation.

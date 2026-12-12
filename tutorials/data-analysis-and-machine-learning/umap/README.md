@@ -1,12 +1,10 @@
 # Introduction to UMAP
 
-Part of **RC15 Resources**, the permanent tutorial library for Pervasive Urbanism.
-
+**Level:** Intermediate  
 **Software:** Python and Jupyter Notebook  
-**Format:** Worked notebook tutorial  
-**Software versions:** The notebook recommends Python 3.10–3.12; the full environment has not been retested during this editorial review.  
-**Original collection:** Extra 02 - UMAP
-**Verification status (14 November 2026):** Verified in practice, as confirmed by the resource maintainer. This status records prior practical use, not a new independent execution test; exact software versions and the scope of any remaining checks have not been supplied.
+**Topic:** Data analysis and machine learning
+
+Part of **RC15 Resources**, the permanent tutorial library for Pervasive Urbanism.
 
 [Browse this topic](../README.md) | [Library home](../../../README.md)
 
@@ -49,3 +47,7 @@ Try changing the UMAP settings, especially `n_neighbors` and `min_dist`, and com
 For the underlying method and further examples, consult the [official UMAP documentation](https://umap-learn.readthedocs.io/en/latest/).
 
 *Editorial note (26 October 2026): This README was expanded to describe the existing notebook; the notebook itself was not changed or rerun.*
+
+## Practical notes
+
+- Software versions: The notebook recommends Python 3.10–3.12; the full environment has not been retested during this editorial review.

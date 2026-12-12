@@ -1,14 +1,14 @@
 # Terrain Analysis in QGIS: Slope and Accessibility
 
+**Level:** Intermediate  
+**Software:** QGIS, including the GDAL processing tools  
+**Topic:** Mapping and spatial analysis
+
 <img src="images/Icon.png" width="800" alt="Terrain slope analysis — tutorial illustration">
 
 Understanding the slope of a terrain helps us identify where we might build, which areas are usable, and where roads, paths or other forms of access could be introduced. A slope analysis turns elevation data into a map of gradients. We can then interpret those gradients in relation to architectural and urban design questions.
 
 In this tutorial, we will calculate slope from a digital elevation model (DEM) in QGIS, sample the result on a regular grid of points, and distinguish four terrain conditions: gentle ground, potential ramps, steep ground that may require stairs, and very steep areas. The final map will show these conditions over an OpenStreetMap background, so that the terrain remains legible in its geographical context.
-
-**Software:** QGIS, including the GDAL processing tools  
-**Starting point:** A georeferenced elevation raster (GeoTIFF)  
-**Verification status (14 November 2026):** Workflow verified in practice, as confirmed by the resource maintainer. This records practical use rather than a new independent test; exact software versions have not yet been documented.
 
 [Mapping tutorials](../README.md) | [RC15 Resources](../../../README.md)
 
@@ -229,3 +229,7 @@ The density and size of the point or cross symbols also need adjusting. At one s
 - [GDAL documentation: gdaldem slope](https://gdal.org/en/stable/programs/gdaldem.html)
 - [USGS EarthExplorer](https://earthexplorer.usgs.gov/)
 - [Digimap](https://digimap.edina.ac.uk/)
+
+## Practical notes
+
+- Starting point: A georeferenced elevation raster (GeoTIFF)

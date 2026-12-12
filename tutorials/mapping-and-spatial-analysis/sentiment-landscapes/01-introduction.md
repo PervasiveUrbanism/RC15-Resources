@@ -1,5 +1,9 @@
 # 1. Introduction — From Points to Landscapes
 
+**Level:** Beginner  
+**Software:** QGIS, Rhino/Grasshopper, Adobe Illustrator  
+**Topic:** Mapping and spatial analysis
+
 [Density Landscapes overview](README.md) · [Existing technical draft](TUTORIAL.md)
 
 ## Making sense of dense geographical data
