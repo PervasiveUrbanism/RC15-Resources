@@ -8,7 +8,6 @@
 **Software:** [Codex](https://openai.com/codex/), Python, [LiteLLM](https://docs.litellm.ai/docs/python_sdk), [Gradio](https://www.gradio.app/docs)  
 **Case study:** Tempelhofer Feld, Berlin  
 **Objective:** Design an **AI-driven autonomous multi-agent research system**, learn how it works and critically evaluate its arguments and evidence.  
-**Verification status (14 November 2026):** Untested. The maintainer corrected the previous status: the Urban Jury / Multi-Agent Research Laboratory has not yet been run end to end. The workflow and generated application require a practical test before they can be described as verified.
 
 > **Build a computational tool, then learn how to question what that tool produces.** The Urban Jury is a research and ideas machine, not an automated architectural designer, a planning authority or a substitute for public participation.
 
@@ -29,9 +28,6 @@ Each chapter follows **discuss → build → run → test → explain**. Paste t
 | **1. Discussion from model training** (Chapters 1–4) | Agents produce and exchange arguments using the brief and their trained knowledge | Factual claims are unverified |
 | **2. Research using supplied documents** (Chapter 5) | Agents retrieve relevant passages through RAG from our evidence library | Citation does not itself establish factual accuracy |
 | **3. Research using web tools** (optional Chapter 6) | Agents propose searches and incorporate newly approved material | Source selection, quality and cost need explicit control |
-
-We will keep human approval for web searches and source imports. Fully unattended web research is an additional possibility, not the default. At each stage, increasing autonomy demands greater transparency and testing.
-
 ## Introduction — Who decides the future of a city?
 
 One urban space may be valued for its ecology, public life and memory while also being seen as an opportunity for new housing. Different groups interpret the same conditions differently. Urban design involves evidence, priorities and conflicts rather than a single correct answer.
@@ -42,7 +38,7 @@ We will design an **AI-driven, autonomous multi-agent system** called the **Urba
 
 ![Aerial view of Berlin and the Tempelhofer Feld area](images/01-tempelhofer-feld-aerial.jpg)
 
-*Suggested photograph credit: Matti Blume, 8 June 2019, [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Aerial,_Berlin_(_1090064).jpg), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). The original image in the archive still needs to be checked against the linked Commons file before publication.*
+*Tempelhofer Feld, Matti Blume, 8 June 2019, [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Aerial,_Berlin_(_1090064).jpg)*
 
 Tempelhof Airport closed in 2008, and the former airfield became a public open space in 2010. Berliners voted to protect the field in a 2014 referendum; the resulting preservation law took effect that June. Its grasslands, runways and recreational uses have become part of Berlin's urban life. Housing pressures have nevertheless kept the question of its future in public debate, including a dialogue process and an international ideas competition.
 
@@ -60,11 +56,12 @@ Each chapter asks you to build one feature, test its limitations and explain wha
 
 Before coordinating agents, we need one working model request. An **API** lets our Python script send a message to a language model and receive its answer. [LiteLLM](https://docs.litellm.ai/docs/python_sdk) gives Python a common way to communicate with different providers; it is not itself an AI model or an agent coordinator.
 
-**The result of this chapter:** one small script that works, displays the selected model's answer and records a first experiment.
-
 ### Build — Create the project and agree a strategy
 
-**1.** Create an empty folder named `urban-jury` in Documents or another accessible location. **2.** Open Codex and choose to open an existing folder or add a project (the wording may vary by version). **3.** Select `urban-jury` and confirm it is the active working folder. **4.** Start a new conversation in that project. You do not need the Codex command-line tool to follow this exercise.
+**1.** Create an empty folder named `urban-jury` in Documents or another accessible location. 
+**2.** Open Codex and choose to open an existing folder or add a project (the wording may vary by version). 
+**3.** Select `urban-jury` and confirm it is the active working folder. 
+**4.** Start a new conversation in that project. You do not need the Codex command-line tool to follow this exercise.
 
 If Codex asks you to use a terminal, open **PowerShell** from the Windows Start menu by searching for its name. Alternatively, open your project folder in File Explorer, type `powershell` in the address bar and press Enter. In PowerShell, `pwd` shows your current folder, `ls` lists its files, and `cd "C:\path\to\urban-jury"` changes to a folder. Use quotation marks when the path has spaces. Codex may also offer an integrated terminal.
 
@@ -120,7 +117,7 @@ Configure **one model provider first**. A cloud API key is a secret credential a
 
 The first response is generated from the model's learned patterns and the input we supplied. **Our script has not searched the web, consulted documents or verified factual claims.** Fluency is not the same as evidence.
 
-An API call is different from using the ChatGPT application with a continuing conversation. Each time we launch this simple script, it sends a **new request**. Nothing from an earlier command is automatically remembered. The following two separate calls were recorded during development (unrelated metadata omitted):
+An API call is different from using the ChatGPT application with a continuing conversation. Each time we launch this simple script, it sends a **new request**. Nothing from an earlier command is automatically remembered. The following two separate calls were recorded during development:
 
 ```powershell
 .\.venv\Scripts\python.exe urban_jury.py --model openai/gpt-4o-mini "My name is Vincent"
