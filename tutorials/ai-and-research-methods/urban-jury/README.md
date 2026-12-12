@@ -10,23 +10,6 @@
 
 > **Build a computational tool, then learn how to question what that tool produces.** The Urban Jury is a research and ideas machine, not an automated architectural designer, a planning authority or a substitute for public participation.
 
-## Before you begin
-
-We will build the application with **Codex**, an AI coding agent that can discuss a strategy, edit Python files and help us test the result. You can follow the same approach with another coding agent, such as **Claude Code**. The important skill is not using a particular AI brand, but learning to guide and verify the development process.
-
-You need Python, a coding agent and, if using cloud language models, a **developer/API account** with your chosen model provider. API usage is generally **token-based and payable**, separately from a chatbot subscription. You can alternatively use local models through [Ollama](https://ollama.com/) if your computer is capable of running them. The application is designed so students can change the LLM under the hood without rebuilding the jury.
-
-### How to follow this tutorial
-
-Each chapter follows **discuss → build → run → test → explain**. Paste the numbered Codex prompts one at a time, read the agent's plan and approve the changes only when they make sense. Ask which files it created, which command runs the application and what you should expect to see. If an instruction fails, show Codex the actual error; do not ask it to rewrite the whole application.
-
-### Three stages of agentic research
-
-| Stage | Capability | Main limitation |
-| --- | --- | --- |
-| **1. Discussion from model training** (Chapters 1–4) | Agents produce and exchange arguments using the brief and their trained knowledge | Factual claims are unverified |
-| **2. Research using supplied documents** (Chapter 5) | Agents retrieve relevant passages through RAG from our evidence library | Citation does not itself establish factual accuracy |
-| **3. Research using web tools** (optional Chapter 6) | Agents propose searches and incorporate newly approved material | Source selection, quality and cost need explicit control |
 ## Introduction — Who decides the future of a city?
 
 One urban space may be valued for its ecology, public life and memory while also being seen as an opportunity for new housing. Different groups interpret the same conditions differently. Urban design involves evidence, priorities and conflicts rather than a single correct answer.
@@ -48,6 +31,26 @@ Our question is:
 We will investigate this question, not decide it. **AI agents are not real stakeholders.** An agent instructed to speak like a local resident does not represent Berlin residents. Simulated debate cannot establish public consent or replace actual consultation, fieldwork or professional expertise.
 
 Each chapter asks you to build one feature, test its limitations and explain what happened. A convincing response is not automatically a supported finding; a transparent system is not automatically an accurate one.
+
+## Before you begin
+
+We will build the application with **Codex**, an AI coding agent that can discuss a strategy, edit Python files and help us test the result. You can follow the same approach with another coding agent, such as **Claude Code**. The important skill is not using a particular AI brand, but learning to guide and verify the development process.
+
+You need Python, a coding agent and, if using cloud language models, a **developer/API account** with your chosen model provider. API usage is generally **token-based and payable**, separately from a chatbot subscription. You can alternatively use local models through [Ollama](https://ollama.com/) if your computer is capable of running them. The application is designed so students can change the LLM under the hood without rebuilding the jury.
+
+### How to follow this tutorial
+
+The prompts in this tutorial were developed with ChatGPT. Before opening Codex, it is often useful to discuss an idea in a regular ChatGPT conversation: what should the application do, how might it work, and how could it be developed in small, testable steps? That conversation can also help you write the prompts that guide Codex. Here we have already prepared this sequence for you.
+
+Follow the prompts one at a time. Read Codex's plan, approve the changes, run the application and inspect the result before moving on. If something fails, show Codex the actual error rather than asking it to rebuild the whole project. If you are comfortable with Git, commit the project after each working milestone, locally or in a private GitHub repository. You can then return to an earlier version if a later change breaks it. Never commit API keys.
+
+### Three stages of agentic research
+
+| Stage | Capability | Main limitation |
+| --- | --- | --- |
+| **1. Discussion from model training** (Chapters 1–4) | Agents produce and exchange arguments using the brief and their trained knowledge | Factual claims are unverified |
+| **2. Research using supplied documents** (Chapter 5) | Agents retrieve relevant passages through RAG from our evidence library | Citation does not itself establish factual accuracy |
+| **3. Research using web tools** (optional Chapter 6) | Agents propose searches and incorporate newly approved material | Source selection, quality and cost need explicit control |
 
 ---
 
@@ -78,13 +81,13 @@ Follow Prompt 1 and then Prompt 2 as a **planning conversation**. Only Prompt 3 
 
 > Review the plan. Can we implement the first stages using ordinary Python functions and LiteLLM, without a specialised agent framework? Explain the minimum required files and dependencies, and the advantages and limitations of keeping the design simple. Do not write code yet.
 
-Review the plan. Ask Codex which files it intends to create and why. For Stage 1, a small Python script, dependency list, setup README and `.gitignore` are enough. You should know which part of the script sends the request and which part prints the response before approving extra components.
+Review the plan. Ask Codex which files it intends to create and why. For the first chapter, a small Python script, dependency list, setup README, `.gitignore` and `experiment-log.md` are enough. The log is a Markdown research notebook: it records what we actually did, which model we used, what happened and what we learned. The application will append its run records automatically; we will add observations as we go. You should know which part of the script sends the request and which part prints the response before approving extra components.
 
-**Prompt 3 — Build Stage 1**
+**Prompt 3 — Build the single-model application**
 
-> Create a small command-line Python application that sends one question through LiteLLM and prints the response. First check whether compatible Python is already installed. If it is missing, propose a Windows installation method and obtain my approval before installing or making system changes; explain where administrative permission or a restart might be needed. Set up a project-local virtual environment and install the dependencies through your terminal when permitted. Make model selection configurable for OpenAI, Claude, DeepSeek and local Ollama; do not require credentials for providers we are not using. Keep credentials in environment variables, never in code, and create a suitable .gitignore and Windows setup README. Record the model ID, available token usage and supported cost estimates. Handle missing credentials and errors clearly. Do not add agents or Gradio. Explain installations and potential paid requests before running them.
+> Create a small command-line Python application that sends one question through LiteLLM and prints the response. First check whether compatible Python is already installed. If it is missing, propose a Windows installation method and obtain my approval before installing or making system changes; explain where administrative permission or a restart might be needed. Set up a project-local virtual environment and install the dependencies through your terminal when permitted. Make model selection configurable for OpenAI, Claude, DeepSeek and local Ollama; do not require credentials for providers we are not using. Keep credentials in environment variables, never in code, and create a suitable .gitignore and Windows setup README. Create experiment-log.md in the project folder with a short description of the research question and an empty run history. Whenever the script makes a request, append a dated entry containing the exact question, model ID, response, available token usage, supported cost estimate and any error. Never log secrets or invent missing values. Handle missing credentials and errors clearly. Do not add agents or Gradio. Explain installations and potential paid requests before running them.
 
-After Prompt 3, inspect what Codex created and ask for the **exact run command**. Codex can execute setup commands when its permissions and environment allow; operating-system installation may still require your action. A virtual environment keeps Python dependencies separate from other projects. On Windows you can run its Python executable directly, without activation or an execution-policy change:
+After Prompt 3, inspect the files, including `experiment-log.md`. It should contain the initial structure but no completed model runs yet. Ask Codex for the **exact run command**. Codex can execute setup commands when its permissions and environment allow; operating-system installation may still require your action. A virtual environment keeps Python dependencies separate from other projects. On Windows you can run its Python executable directly, without activation or an execution-policy change:
 
 ```powershell
 .\.venv\Scripts\python.exe urban_jury.py --help
@@ -106,7 +109,7 @@ Configure **one model provider first**. A cloud API key is a secret credential a
 
 **Prompt 5 — Run the question**
 
-> Make exactly one request with this question: “How might Berlin reconcile demands for new housing with the ecological, cultural and democratic value of Tempelhofer Feld?” Confirm the provider and any paid cost before running. Show the response, available usage information and where the request and response occur in our code. Do not interpret the findings for me yet.
+> Make exactly one request with this question: “How might Berlin reconcile demands for new housing with the ecological, cultural and democratic value of Tempelhofer Feld?” Confirm the provider and any paid cost before running. Show the response, available usage information and where the request and response occur in our code. Confirm the actual run was appended automatically to experiment-log.md and tell me where it was saved. Do not duplicate the entry. Do not interpret the findings for me yet.
 
 ![First model request in the terminal](images/03-first-model-call.png)
 
@@ -116,7 +119,7 @@ Configure **one model provider first**. A cloud API key is a secret credential a
 
 The first response is generated from the model's learned patterns and the input we supplied. **Our script has not searched the web, consulted documents or verified factual claims.** Fluency is not the same as evidence.
 
-An API call is different from using the ChatGPT application with a continuing conversation. Each time we launch this simple script, it sends a **new request**. Nothing from an earlier command is automatically remembered. The following two separate calls were recorded during development:
+An API call is different from using the ChatGPT application with a continuing conversation. Each time we launch this simple script, it sends a **new request**. Nothing from an earlier command is automatically remembered. To see this for yourself, ask Codex to run two separate requests, using the same model you configured in Prompt 4. Approve any paid calls first. For example, with OpenAI:
 
 ```powershell
 .\.venv\Scripts\python.exe urban_jury.py --model openai/gpt-4o-mini "My name is Vincent"
@@ -126,16 +129,13 @@ An API call is different from using the ChatGPT application with a continuing co
 # Response: I don't know your name.
 ```
 
-The second request does not contain the first message. To create a continuing conversation, **our Python programme must save relevant messages and explicitly send them back with each new API call**. This becomes essential when we give different agents separate histories. The example illustrates request isolation; a model's exact wording may differ.
+The expected behaviour is that the second request does not know the name from the first; compare your actual results with the illustration above. The second request does not contain the first message. To create a continuing conversation, **our Python programme must save relevant messages and explicitly send them back with each new API call**. This becomes essential when we give different agents separate histories. The example illustrates request isolation; a model's exact wording may differ.
 
-<!— @ChatGPT: add one more Paragraph : explain that the prompts are also ChatGPT generated. There is an strange thing: typically it makes sense to discuss your project first in gpt chat. That helps to develop what if should do, and the development stages as well as the prompts to guide codex in a structured way. 
-More advanced users can save their projects on GitHub and roll back if something went wrong…—> 
+### Explain — Review the experiment log
 
-### Explain — Start an experiment log
+**Prompt 6 — Document the first experiment**
 
-**Prompt 6 — Document Stage 1**
-
-> Inspect the existing experiment-log.md and append the actual question, model, available usage, the two separate request examples, observed behaviour and limitations. Preserve earlier records. Explain why the second request did not receive the first message. Do not invent tests, sources or outcomes.
+> Open experiment-log.md, created in Prompt 3. Check that the actual requests, responses, model and available usage have been recorded. Add a short reflection on the two separate request examples, using our actual results. Explain why the second request did not receive the first message. Preserve earlier records and do not invent any missing tests, sources or outcomes.
 
 **Before continuing:** Can you run the script again, locate its model request and open the experiment log? If not, resolve that problem before adding agents. One model call is not yet a multi-agent system.
 
@@ -157,7 +157,7 @@ An agent is not necessarily a separate model. Here it is a model conversation wi
 
 **Prompt 7 — Plan the jury**
 
-> Inspect our Stage 1 project. Propose the simplest way to add four independent agents with separate instructions and conversation histories. They must receive identical question and background text, and must not see one another's replies. Explain the data structure and wait for approval before editing files.
+> Inspect the single-model project from Chapter 1. Propose the simplest way to add four independent agents with separate instructions and conversation histories. They must receive identical question and background text, and must not see one another's replies. Explain the data structure and wait for approval before editing files.
 
 **Prompt 8 — Write agent instructions**
 
@@ -174,7 +174,7 @@ Do not make the ecologist automatically anti-development or the housing research
 *Illustrative comparison of roles and output categories; this is not an application screenshot.*
 
 
-After Prompt 10, run only the independent assessment mode. Open the saved output and confirm you see **four labelled responses**, not one blended answer. Ask Codex to show how histories remain separate.
+After Prompt 9, ask Codex for the command to run the independent assessment mode. Review the four-call count and approve the run before proceeding. Open the saved output and confirm you see **four labelled responses**, not one blended answer. Ask Codex to show how histories remain separate.
 
 **Try an alternative question:** “How would a shopping centre affect Tempelhofer Feld?” The planner might investigate transport and zoning, the ecologist habitats and microclimate, the housing researcher whether the proposal addresses housing needs, and the historian the site's legal protection and public memory. These are **questions to investigate**, not positions the agents must adopt.
 
@@ -189,7 +189,7 @@ After Prompt 10, run only the independent assessment mode. Open the saved output
 
 **Prompt 11 — Change one instruction**
 
-> Add a controlled comparison between two versions of one agent's instructions. Keep question, background, model and available generation settings fixed. Save both prompts, outputs and usage. Explain that differences may also arise from ordinary model variability, not only the instruction change.
+> Prepare a controlled comparison between two versions of one agent's instructions. Keep question, background, model and available generation settings fixed. Show the expected request count, then run the comparison only with my approval. Save both prompts, outputs and usage. Explain that differences may also arise from ordinary model variability, not only the instruction change.
 
 ### Explain — Who constructed this jury?
 
@@ -199,7 +199,7 @@ The initial jury is **constructed by the researcher**, not a model of actual pub
 
 **Before continuing:** Identify the exact instructions and original response for each agent. What changed when you changed a role, and what remained surprisingly similar?
 
-**Prompt 12 — Document Stage 2**
+**Prompt 12 — Document the independent assessments**
 
 > Add the agent instructions, shared inputs, model settings, call order, full assessments, comparisons, prompt-variation tests and usage to experiment-log.md. Explain the researcher's selection decisions and absent perspectives. Do not invent observations or overwrite previous records.
 
@@ -227,7 +227,7 @@ We use **fixed rounds with shared snapshots**. In **Round 0**, each of the four 
 
 > Implement Round 0 independent assessments followed by two discussion rounds. Give each agent its role instructions, original question/background, relevant own history and an identical snapshot of the completed preceding round. Do not share current-round contributions until the next round. Run sequentially, record model/agent/round/message IDs, exact inputs and outputs, tokens and errors. Cap rounds, keep independent mode, and calculate expected paid-call count before running.
 
-Before paying for real calls, ask Codex to test the round logic with **saved dummy responses**. Then make a short real run. Four agents across Round 0 and two further rounds need **twelve model calls**, excluding the moderator. Later calls can also cost more because they contain previous messages.
+Before paying for real calls, ask Codex to test the round logic with **saved dummy responses**. Then review the cost and approve a short real run. Four agents across Round 0 and two further rounds need **twelve model calls**, excluding the moderator. Later calls can also cost more because they contain previous messages.
 
 ![Saved transcript of a jury discussion](images/07-jury-discussion.png)
 
@@ -236,6 +236,8 @@ Before paying for real calls, ask Codex to test the round logic with **saved dum
 **Prompt 15 — Add the moderator**
 
 > Add a moderator that reads the completed transcript and identifies major arguments, agreements, unresolved disagreements, challenged or revised positions, factual claims requiring verification and questions to investigate. It must not declare a winning position or force consensus. Give all messages stable identifiers such as R2-A3, and make the summary reference original messages. Preserve the transcript in full.
+
+After implementing the moderator, test it against the saved transcript. Review and approve the additional model call if required, then inspect the references in its summary.
 
 References to transcript messages reveal **where an argument originated in the discussion**; they do not verify its truth.
 
@@ -253,20 +255,19 @@ An agent's challenge is only useful if we can also examine the basis for it.
 
 ### Explain — Is the conversation meaningful?
 
-A polished debate may merely perform disagreement. Look for specific objections, new questions and revisions grounded in reasons, not courteous repetition.
-<!— @ChatGPT: not so meaningful , it seems superficial. But that is fine, since it’s just the model training memory that is being used. Keep that in mind if you think it too much small talk and repetition —> 
+At this point, the discussion may feel superficial. Agents often repeat one another or politely qualify the same arguments without developing them. This is not necessarily a failure of the application: so far they are relying on the model's training and the brief, not researching new information. Look for a specific question or a change in reasoning, and note where the discussion becomes repetitive. In Chapter 5 we will give the agents an evidence library and see whether that makes the exchange more useful.
 
 **Before continuing:** Open a saved Round 2 response and locate the exact preceding-round snapshot supplied to that agent. If you cannot do so, ask Codex to repair the logging before adding the interface.
 
-**Prompt 18 — Document Stage 3**
+**Prompt 18 — Document the debate**
 
-> Record the actual round structure, instructions, exact messages each agent saw, transcript, moderator references, settings, request order, usage, failures and synthetic false-claim test in the experiment log. Keep tests and original research records separate.
+> Record the actual round structure, instructions, exact messages each agent saw, transcript, moderator references, settings, request order, usage, failures and synthetic false-claim test in experiment-log.md. Keep tests and original research records separate.
 
 ---
 
 ## 4. Build the Research Laboratory
 
-Our Python experiment now works but is cumbersome to operate. [Gradio](https://www.gradio.app/docs) can create a local browser interface using Python, without requiring students to build a website in HTML and JavaScript. The **interface** should remain separate from the code that coordinates agents and stores research records.
+Once the command-line experiment works, we can make it easier to operate. [Gradio](https://www.gradio.app/docs) can create a local browser interface using Python, without requiring students to build a website in HTML and JavaScript. The **interface** should remain separate from the code that coordinates agents and stores research records.
 
 **The result of this chapter:** a browser page where you can choose agents and models, run a discussion, intervene between rounds and inspect the underlying transcript.
 
@@ -284,8 +285,6 @@ Our Python experiment now works but is cumbersome to operate. [Gradio](https://w
 
 > Create the local Gradio interface with editable Tempelhofer Feld inputs, agent selection, model and round configuration, Start button and labelled transcript. Reuse jury logic without rewriting it. Do not enable public sharing. Explain Windows setup and handle failed model connections clearly. Show the expected request count before any paid calls.
 
-<!-- Maintainer has not yet reviewed the following stages in detail. Retain as experimental until end-to-end testing. -->
-
 Ask Codex for the exact command to start the app. Run it from your project folder and open the local URL printed in the terminal. This often resembles `http://127.0.0.1:7860`, though the port may vary. Test the text fields and controls **without paid model requests** first. Then run one short approved discussion and compare its on-screen transcript with the saved file.
 
 **Prompt 21 — Display the unfolding debate**
@@ -300,10 +299,6 @@ Ask Codex for the exact command to start the app. Run it from your project folde
 
 Test the controls with dummy model responses first. Continue should advance one round, Intervene should save the researcher's exact words for the next round, and End Discussion should stop before additional requests are launched. This does **not** guarantee that an already running API request can be cancelled or refunded.
 
-![Researcher intervention controls — screenshot pending](images/09-researcher-intervention.png)
-
-*Screenshot placeholder: images/09-researcher-intervention.png — intervention field and Continue / End controls.*
-
 **Prompt 23 — Show the actual method**
 
 > Add an inspection panel for every message: full agent instructions, question/background, preceding-round snapshot, human intervention, exact request messages, model and settings, response, usage and errors. Use the stored records, not an AI-generated reconstruction of what might have happened. Never display secrets.
@@ -314,17 +309,13 @@ After a round, ask: **“What alternative ways of addressing Berlin's housing de
 
 **Prompt 24 — Export an experiment**
 
-> Add a downloadable archive containing the full transcript, request/response JSON, model settings, complete instructions, inputs, interventions, moderator output, usage, recorded errors and experiment log. Include dependency versions and a Git commit identifier if known. Exclude credentials and unnecessary personal information. Never reconstruct missing data as if recorded.
-
-![Experiment export — screenshot pending](images/10-experiment-export.png)
-
-*Screenshot placeholder: images/10-experiment-export.png — export and generated files.*
+> Add an export that saves the full transcript, request/response JSON, model settings, complete instructions, inputs, interventions, moderator output, usage, recorded errors and experiment log. Include dependency versions and a Git commit identifier if known. Exclude credentials and unnecessary personal information. Never reconstruct missing data as if recorded.
 
 **Before continuing:** Select one completed response in Gradio. Can you locate its actual saved input, model and instructions? An interface that makes the discussion look convincing but hides those details does not meet our research objective.
 
-**Prompt 25 — Document Stage 4**
+**Prompt 25 — Document the interface**
 
-> Extend the experiment log with interface layout, connections to Python functions, state management, intervention and export tests, errors and reflection on how interface design may increase confidence without increasing factual accuracy.
+> Extend experiment-log.md with interface layout, connections to Python functions, state management, intervention and export tests, errors and reflection on how interface design may increase confidence without increasing factual accuracy.
 
 ---
 
@@ -343,10 +334,6 @@ The pack links to three official resources:
 - [Berlin Senate planning information](https://www.berlin.de/sen/stadtentwicklung/staedtebau/einzelprojekte/tempelhofer-feld/) — planning dialogue and ideas competition.
 
 The institutional perspective of this initial collection is a limitation, not a claim of complete balance.
-
-![Evidence library architecture — diagram pending](images/11-evidence-library.png)
-
-*Diagram placeholder: images/11-evidence-library.png — registered sources, shared retrieval, agents and traceable outputs.*
 
 ### How can an agent search documents? RAG, keywords and embeddings
 
@@ -372,11 +359,11 @@ These notes are a convenient first dataset for testing retrieval. **Do not call 
 
 **Prompt 27 — Save and register sources**
 
-> Guide me through saving original documents or permitted copies, checking successful downloads and recording stable source IDs, publisher, title, URL, date, filename, language and checksum. Preserve the original language and document. Report missing material or extraction errors rather than silently replacing it with summaries.
+> Inspect the three files we copied into sources. Register the supplied authored notes as notes linked to their original URLs, preserving their existing IDs. For any additional original documents or permitted copies I provide, record stable source IDs, publisher, title, URL, date, filename, language and checksum. Preserve the original language and report missing material or extraction errors rather than silently replacing it with summaries.
 
 **Prompt 28 — Search local documents**
 
-> Split extracted text into passages with stable IDs and original page/section locations. Implement simple keyword or full-text search. Return verbatim excerpts and log the query/results. Test a distinctive phrase against the original source and explain where keyword retrieval can fail.
+> Implement simple keyword or full-text search over our supplied evidence-notes.json, preserving note IDs and original source references. Return exact excerpts from the notes and log query/results; label them as authored notes. For original documents we have actually saved, split their extracted text into passages with stable IDs and page or section locations. Test a distinctive phrase against the corresponding file and explain where keyword retrieval can fail.
 
 Before letting agents use the results, search the notes for *referendum* and then *housing*. Compare the returned IDs with the Markdown source notes yourself. If retrieval fails, check the file path and search function before adding more AI.
 
@@ -385,10 +372,6 @@ Before letting agents use the results, search the notes for *referendum* and the
 > Add a separate evidence-grounded mode that retrieves passages from our fixed collection and includes them in each agent request. Keep exact queries, retrieved passages, model inputs and cited passage IDs. Instruct agents to distinguish evidence, interpretation and speculation, and say when no supporting passage is available. Do not enable internet searching.
 
 The model is now receiving retrieved text alongside the question: this is RAG. Inspect the actual request to see the passages and their IDs. If a response cites only an **authored evidence note**, that proves the note was used, not that its content has been independently checked against the original source.
-
-![Cited passage inspection — screenshot pending](images/12-traceable-evidence.png)
-
-*Screenshot placeholder: images/12-traceable-evidence.png — a factual claim beside a cited original passage and its ID.*
 
 ### Build — Audit the claims
 
@@ -410,11 +393,11 @@ Also ask a question the library cannot answer, such as a precise current percent
 
 Official publications do not contain every relevant lived experience. Campaign material, local discussions, academic studies and interviews may broaden the investigation, but require attention to provenance, representativeness, privacy and rights. Source selection is part of the researcher's responsibility.
 
-**Prompt 32 — Document Stage 5**
+**Prompt 32 — Document the evidence library**
 
-> Log the source-selection rationale, original files and hashes, extraction, passage IDs, queries, retrieved excerpts, agent requests, citation checks, provisional assessments, human corrections and missing-evidence tests. Record absent perspectives and any failures without overwriting earlier experiments.
+> Append to experiment-log.md the source-selection rationale, original files and hashes, extraction, passage IDs, queries, retrieved excerpts, agent requests, citation checks, provisional assessments, human corrections and missing-evidence tests. Record absent perspectives and any failures without overwriting earlier experiments.
 
-The closed-source jury is now a meaningful, complete exercise. External research is an **optional extension**, not a prerequisite.
+Once this chapter is working, the closed-source jury is a complete exercise. External research is an **optional extension**, not a prerequisite.
 
 ---
 
@@ -427,10 +410,6 @@ What if the evidence library cannot answer an important question? In this **opti
 The **language model and the search tool are different components**. A service such as [Brave Search API](https://brave.com/search/api/) or [Tavily](https://www.tavily.com/) can supply search results to Python, but may require a separate developer account and payment. Some model providers offer built-in web search, although it varies between providers and can reduce portability.
 
 *Why not DuckDuckGo?* Unofficial Python libraries can search DuckDuckGo without a paid API, but access may become unreliable or restricted as the service changes. It is worth knowing about this alternative; **we will not implement it here**.
-
-![External research control workflow — diagram pending](images/13-research-tool-workflow.png)
-
-*Diagram placeholder: images/13-research-tool-workflow.png — agent proposes → researcher approves → search → source evaluation → library.*
 
 ### Build — Add searches cautiously
 
@@ -456,17 +435,13 @@ For the first experiment, approve **one** query and return only a handful of res
 
 > Resume from a saved round with newly approved source passages. Record exactly when they enter the discussion. Ask agents whether the evidence supports, challenges or leaves unchanged their earlier positions, with passage references. Preserve original messages and create a before/after comparison.
 
-![Before/after evidence comparison — screenshot pending](images/14-before-after-research.png)
-
-*Screenshot placeholder: images/14-before-after-research.png — original position, new source and response.*
-
 ### Test — Does new information improve reasoning?
 
 Compare the same jury with and without approved additional sources. New information may clarify disagreements, but it may also amplify the researcher's selection bias or receive too much attention because it arrived recently. Examine both the source's reliability and why you chose it.
 
 **Prompt 38 — Document external research**
 
-> Record proposed and approved/rejected queries, search provider and settings, returned results, chosen sources, retrieval dates, failures, newly registered passages, resumed discussion rounds, changed arguments, costs and selection biases. Preserve the original closed-source experiment and acknowledge that online search results may change.
+> Append to experiment-log.md the proposed and approved/rejected queries, search provider and settings, returned results, chosen sources, retrieval dates, failures, newly registered passages, resumed discussion rounds, changed arguments, costs and selection biases. Preserve the original closed-source experiment and acknowledge that online search results may change.
 
 **Before continuing:** Can you identify who approved the query, what the search returned, which source was accepted and the exact round in which its text reached the jury? If not, stay with the closed-source experiment.
 
@@ -476,7 +451,7 @@ You can skip this entire extension and proceed using the controlled evidence col
 
 ## 7. Evaluate and Share the Research
 
-The Urban Jury is working. It can produce arguments, record conversations and inspect sources. But a working application is not yet a successful piece of research. The final stage asks **what the system actually contributed, what it failed to establish and whether another researcher could examine its method**.
+If you have completed Chapter 5, you now have a system that can produce arguments, record conversations and inspect sources. But a working application is not yet a successful piece of research. The final stage asks **what the system actually contributed, what it failed to establish and whether another researcher could examine its method**.
 
 We will produce a concise **research dossier**, not a winning urban design or a definitive planning recommendation. The essential tasks are to compare two juries, challenge one conclusion and make the method understandable to another student.
 
@@ -500,10 +475,6 @@ A disagreement can remain unresolved. Do not force consensus merely to make the 
 
 > Create a Markdown dossier from the stored experiment records, covering: (1) urban question; (2) why each agent was selected and who was omitted; (3) models, instructions and discussion structure; (4) source collection and provenance; (5) major arguments linked to original message IDs; (6) factual claims with cited passages and audit status; (7) disagreements and new questions; (8) speculative possibilities; (9) failures and methodological limitations; and (10) instructions to inspect the full archive. Preserve raw records and leave missing information explicitly marked rather than filling it with plausible text.
 
-![Dossier and evidence trace — screenshot pending](images/15-research-dossier.png)
-
-*Screenshot placeholder: images/15-research-dossier.png — one finding linked to agent message, source passage and audit decision.*
-
 ### Step 2 — Compare two juries
 
 Run two jury configurations against the **same question, background, evidence library, models where practical, settings and discussion structure**. Change only the agent composition. For example, Jury A contains the planner, ecologist, housing researcher and historian; Jury B substitutes a mobility researcher and cultural organiser for two of them.
@@ -511,6 +482,8 @@ Run two jury configurations against the **same question, background, evidence li
 **Prompt 41 — Prepare comparable configurations**
 
 > Save the full configurations for Jury A and Jury B. Keep the research question, evidence, model and supported settings, round structure and interventions as similar as possible. Only change the specified agent roles. Confirm expected API calls and budget before running. Do not claim either jury represents real people.
+
+Run Jury A and Jury B with the saved configurations after approving the request count and cost. Check that each run is recorded separately. Only then ask Codex to compare the results.
 
 **Prompt 42 — Compare research questions, not eloquence**
 
@@ -558,7 +531,7 @@ The experiment can be adapted to other contested sites, evidence collections or 
 
 ## Outlook — Beyond the Urban Jury
 
-We have built a multi-agent system in which specialised AI agents investigate a question, exchange arguments and draw on external information. So far, their tools are deliberately limited to document retrieval and, optionally, web search. But the same architecture can be extended much further.
+The system developed in this tutorial brings specialised AI agents together to investigate a question, exchange arguments and draw on external information. So far, their tools are deliberately limited to document retrieval and, optionally, web search. But the same architecture can be extended much further.
 
 Each agent can be given its own responsibilities, tools and capabilities. Through interfaces such as the **Model Context Protocol (MCP)**, suitable integrations can let agents interact with applications beyond the language model. Imagine one agent investigating urban data, another working with geometry in **Rhino** or **Blender**, and a third exploring visual scenarios through an image-generation system such as **Stable Diffusion**. Their outputs could return to the jury for discussion, criticism and further development. MCP does not automatically provide access to these applications: each needs an appropriate integration exposing the functions the agent is allowed to use.
 
@@ -600,10 +573,3 @@ This opens possibilities far beyond the Urban Jury: systems combining spatial an
 - [OpenAI API](https://platform.openai.com/), [Anthropic Console](https://console.anthropic.com/), [DeepSeek API](https://platform.deepseek.com/), [Ollama](https://ollama.com/)
 - [Brave Search API](https://brave.com/search/api/) and [Tavily](https://www.tavily.com/) (optional)
 
----
-
-<!-- Editorial notes (17 November 2026): The repository includes the Python CLI, discussion coordinator, local Gradio app, tests, development logs and early screenshots; the full Chapters 1–7 workflow remains untested end to end. Three explanatory diagrams have been added; later image references remain placeholders until actual application runs or diagrams are available. Verify the archived aerial image against its proposed Wikimedia source before relying on the credit. Recheck current model/API versions and costs during a fresh practical run. The false referendum statement is a synthetic test fixture. The shared evidence pack contains authored paraphrases, not original source documents. Never commit API credentials. -->
-
-## Practical notes
-
-- Case study: Tempelhofer Feld, Berlin
