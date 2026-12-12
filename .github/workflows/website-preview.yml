@@ -1,0 +1,26 @@
+name: Publish Atlas of Methods
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+concurrency:
+  group: atlas-of-methods-publication
+  cancel-in-progress: false
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r website/requirements.txt
+      - run: python website/build.py
+      - run: mkdocs build --config-file website/mkdocs.generated.yml
+      - run: mkdocs gh-deploy --config-file website/mkdocs.generated.yml --force --clean --verbose
+      - uses: actions/upload-artifact@v4
+        with:
+          name: atlas-of-methods-build
+          path: website/preview/
