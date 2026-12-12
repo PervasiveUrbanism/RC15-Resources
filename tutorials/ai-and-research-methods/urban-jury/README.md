@@ -1,17 +1,12 @@
 # The Contested Public Space
 
+*Building a Multi-Agent Urban Research Laboratory*
+
 **Level:** Beginner to intermediate  
 **Software:** [Codex](https://openai.com/codex/), Python, [LiteLLM](https://docs.litellm.ai/docs/python_sdk), [Gradio](https://www.gradio.app/docs)  
 **Topic:** AI and research methods
 
-*Building a Multi-Agent Urban Research Laboratory*
-
 [RC15 Resources](../../../README.md) · [AI and research methods](../README.md)
-
-**Level:** Beginner to intermediate  
-**Software:** [Codex](https://openai.com/codex/), Python, [LiteLLM](https://docs.litellm.ai/docs/python_sdk), [Gradio](https://www.gradio.app/docs)  
-**Case study:** Tempelhofer Feld, Berlin  
-**Objective:** Design an **AI-driven autonomous multi-agent research system**, learn how it works and critically evaluate its arguments and evidence.  
 
 > **Build a computational tool, then learn how to question what that tool produces.** The Urban Jury is a research and ideas machine, not an automated architectural designer, a planning authority or a substitute for public participation.
 
