@@ -10,6 +10,10 @@ Be economical with words without becoming abrupt. Use connected paragraphs, but 
 
 Introduce unfamiliar concepts before using them. Explain technical detail when it helps understanding, and do not sacrifice accuracy for simplicity. Use headings for meaningful stages of the tutorial rather than every small idea.
 
+## Tutorial header
+
+Immediately below the title, use only three metadata fields, in this order: **Level**, **Software**, **Topic**. Keep editorial and verification status in [EDITORIAL_BACKLOG.md](EDITORIAL_BACKLOG.md); retain relevant prerequisites, software compatibility and practical limitations in the tutorial itself where useful.
+
 ## Narrative and teaching
 
 Start with a recognisable problem or a compelling possibility. Develop the explanation in a deliberate order, so that each section prepares the next.

@@ -1,12 +1,10 @@
 # GSR to UMAP
 
-Part of **RC15 Resources**, the permanent tutorial library for Pervasive Urbanism.
-
+**Level:** Intermediate  
 **Software:** Python and Jupyter Notebook; optional visualisation in vvvv or Grasshopper  
-**Format:** Two linked notebooks and a vvvv example  
-**Software versions:** Exact version used in practice not yet recorded; the 2026 editorial review did not repeat an end-to-end run  
-**Original collection:** Extra 04 - GSR to UMAP
-**Verification status (14 November 2026):** Verified in practice, as confirmed by the resource maintainer. This status records prior practical use, not a new independent execution test; exact software versions and the scope of any remaining checks have not been supplied.
+**Topic:** Data analysis and machine learning
+
+Part of **RC15 Resources**, the permanent tutorial library for Pervasive Urbanism.
 
 [Browse this topic](../README.md) | [Library home](../../../README.md)
 
@@ -71,3 +69,7 @@ Parts of the notebooks and explanatory material were developed with assistance f
 Try changing one feature or UMAP parameter at a time and observe what changes. Understanding these dependencies matters more than reproducing any single final image.
 
 *Editorial note (27 October 2026): This README has been revised to clarify the learning sequence and possible design applications. The notebooks, vvvv patch and datasets have not been changed or rerun.*
+
+## Practical notes
+
+- Software versions: Exact version used in practice not yet recorded; the 2026 editorial review did not repeat an end-to-end run

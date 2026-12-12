@@ -1,13 +1,12 @@
 # Exploring QGIS with AI: From Open Data to Spatial Analysis
 
+**Level:** Beginner  
+**Software:** ChatGPT, QGIS, Codex desktop, QGIS MCP, uv (Windows instructions)  
+**Topic:** AI and research methods
+
 *Find data in an unfamiliar language, investigate it with ChatGPT and turn it into a map through Codex and QGIS.*
 
 [RC15 Resources](../../../README.md) · [AI and research methods](../README.md)
-
-**Level:** Beginner  
-**Software:** ChatGPT, QGIS, Codex desktop, QGIS MCP, uv (Windows instructions)  
-**You will learn:** How to discover and assess an unfamiliar dataset, connect an AI agent to QGIS and inspect the spatial operations it performs.  
-**Tested workflow (18 November 2026):** QGIS 3.40.13, QGIS MCP plugin 0.15.3, Codex desktop on Windows. Connection, WFS loading and species-based styling were demonstrated in practice. Interface details may change.
 
 ![Berlin street trees coloured by species in QGIS](assets/images/Screenshot%202026-11-18%20224744.png)
 
@@ -205,3 +204,7 @@ The important skill is not memorising a sequence of prompts. It is learning to *
 - [uv installation documentation](https://docs.astral.sh/uv/getting-started/installation/)
 
 *The screenshots document one tested Windows session. Software interfaces, datasets and service availability may change. Check the current publisher documentation and the data returned by your own QGIS project.*
+
+## Practical notes
+
+- QGIS 3.40.13, QGIS MCP plugin 0.15.3 and Codex desktop on Windows were used in the demonstrated workflow. Interface details may change.

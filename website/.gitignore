@@ -1,0 +1,4 @@
+staged/
+preview/
+__pycache__/
+mkdocs.generated.yml

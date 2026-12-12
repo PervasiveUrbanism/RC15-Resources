@@ -1,12 +1,12 @@
 # Investigating Cities from Space
+
+**Level:** Beginner  
+**Software:** [Google Earth Engine Code Editor](https://code.earthengine.google.com/), ChatGPT; optional QGIS and Google Colab  
+**Topic:** Mapping and spatial analysis
+
 *Google Earth Engine, Python and AI-assisted coding*
 
 [Mapping tutorials](../README.md) | [RC15 Resources](../../../README.md) | [Image credits and licences](IMAGE-CREDITS.md)
-
-**Software:** [Google Earth Engine Code Editor](https://code.earthengine.google.com/), ChatGPT; optional QGIS and Google Colab  
-**Study area:** Berlin, with a closer look at Tempelhofer Feld  
-**Starting point:** No previous knowledge of the Earth Engine API or JavaScript required  
-**Verification status (14 November 2026):** Workflow verified in practice, as confirmed by the resource maintainer. This records practical use rather than a new independent test; exact software versions have not yet been documented.
 
 ![Vegetation change between 2018 and 2025 in Berlin](images/01-berlin-vegetation-change.png)
 
@@ -405,3 +405,8 @@ But **working code is not the same as reliable evidence**. Check what a dataset 
 **Useful links:** [Earth Engine Code Editor](https://code.earthengine.google.com/) · [Earth Engine Data Catalog](https://developers.google.com/earth-engine/datasets/catalog) · [Earth Engine Guides](https://developers.google.com/earth-engine/guides) · [Google Colab](https://colab.research.google.com/)
 
 *Most screenshots are now included. The remaining placeholders identify any images that have not yet been supplied.*
+
+## Practical notes
+
+- Study area: Berlin, with a closer look at Tempelhofer Feld
+- Starting point: No previous knowledge of the Earth Engine API or JavaScript required

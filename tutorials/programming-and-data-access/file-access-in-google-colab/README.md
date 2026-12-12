@@ -1,12 +1,10 @@
 # File Access in Google Colab
 
-Part of **RC15 Resources**, the permanent tutorial library for Pervasive Urbanism.
-
+**Level:** Beginner  
 **Software:** Google Colab, Python  
-**Format:** Short practical Jupyter notebook  
-**Prerequisites:** Basic familiarity with running a Python code cell; a Google account to use Colab  
-**Software versions:** Colab is a hosted service and may change; the notebook has not been rerun during this editorial review.
-**Verification status (14 November 2026):** Verified in practice, as confirmed by the resource maintainer. This status records prior practical use, not a new independent execution test; exact software versions and the scope of any remaining checks have not been supplied.
+**Topic:** Programming and data access
+
+Part of **RC15 Resources**, the permanent tutorial library for Pervasive Urbanism.
 
 [Browse this topic](../README.md) | [Library home](../../../README.md)
 
@@ -59,3 +57,8 @@ Be selective about mounting a personal Google Drive in shared or untrusted noteb
 For further information, see the [official Google Colab FAQ](https://research.google.com/colaboratory/faq.html).
 
 *Editorial review: 27 October 2026. The README was expanded and two small wording corrections were made to the notebook. The notebook's exercises were preserved, but the code has not been rerun in Colab during this review.*
+
+## Practical notes
+
+- Prerequisites: Basic familiarity with running a Python code cell; a Google account to use Colab
+- Software versions: Colab is a hosted service and may change; the notebook has not been rerun during this editorial review.

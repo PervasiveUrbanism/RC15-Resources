@@ -1,8 +1,10 @@
 # From Rhino to Illustrator: working with vector drawings
 
-[RC15 Resources](../../../README.md) · [Visualisation and rendering](../README.md)
+**Level:** Beginner to intermediate  
+**Software:** Rhino, Adobe Illustrator  
+**Topic:** Visualisation and rendering
 
-**Verification status (14 November 2026):** Partially verified in practice, as confirmed by the resource maintainer. The precise scope of practical verification and software versions has not yet been documented; outstanding checks are described below.
+[RC15 Resources](../../../README.md) · [Visualisation and rendering](../README.md)
 
 Rhino and Adobe Illustrator are both excellent tools for working with vector geometry, but they have different strengths. Rhino offers precise control over drawing and manipulating curves, including the ability to generate two-dimensional drawings from 3D models using Make2D. Surprisingly, if you come from a CAD background, even relatively simple operations with lines and curves can feel cumbersome in Illustrator. However, Illustrator offers much greater flexibility when it comes to graphic appearance, colours, line weights and visual composition.
 
@@ -14,7 +16,7 @@ This tutorial introduces a simple workflow for transferring vector drawings betw
 
 ![Rhino drawing prepared for export](01_rhinofile.png)
 
-**You need:** Rhino and Adobe Illustrator. Start with [Example File Illustrator.3dm](Example%20File%20Illustrator.3dm); the three supplied Illustrator files are references. You can also use the separate [2D Rhino Template (Concept Design)](https://github.com/PervasiveUrbanism/2D-Rhino-Template-Concept-Design), which includes A3 frames, scale factors, layers and drawing styles.
+You need Rhino and Adobe Illustrator. Start with [Example File Illustrator.3dm](Example%20File%20Illustrator.3dm); the three supplied Illustrator files are references. You can also use the separate [2D Rhino Template (Concept Design)](https://github.com/PervasiveUrbanism/2D-Rhino-Template-Concept-Design), which includes A3 frames, scale factors, layers and drawing styles.
 
 ## 1. Establish an A3 reference frame
 

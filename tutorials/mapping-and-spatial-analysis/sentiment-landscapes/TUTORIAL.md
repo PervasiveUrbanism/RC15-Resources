@@ -1,6 +1,8 @@
 # Density Landscapes: from photo locations to a drawn landscape
 
-**First tutorial draft — 25 October 2026.** Based on inspection of the supplied project, data and Grasshopper definition. The full workflow has not yet been run in the applications.
+**Level:** Intermediate  
+**Software:** QGIS, Rhino/Grasshopper, Adobe Illustrator  
+**Topic:** Mapping and spatial analysis
 
 [Resource overview](README.md) · [Files not transferred and Drive links](FILES-NOT-TRANSFERRED.md)
 

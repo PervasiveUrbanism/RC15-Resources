@@ -1,16 +1,12 @@
 # GitHub Beyond Coding
 
+**Level:** Beginner, with optional intermediate sections  
+**Software:** A GitHub account and [GitHub Desktop](https://desktop.github.com/) (Windows or macOS); later chapters use [Obsidian](https://obsidian.md/) for Markdown editing and [Working Copy](https://workingcopy.app/) for Git on iPhone/iPad. [iA Writer](https://ia.net/writer) is an optional paid alternative. ChatGPT or Claude can assist with writing.  
+**Topic:** Programming and data access
+
 *Build a library of teaching resources, research, notes and ideas that you can develop across computers, your phone and AI tools.*
 
 [← Programming and data access](../README.md) · [RC15 Resources home](../../../README.md)
-
-**Level:** Beginner, with optional intermediate sections  
-**Time:** Approximately 2–3 hours to explore the chapters and two exercises; further exploration is open-ended  
-**Software:** A GitHub account and [GitHub Desktop](https://desktop.github.com/) (Windows or macOS); later chapters use [Obsidian](https://obsidian.md/) for Markdown editing and [Working Copy](https://workingcopy.app/) for Git on iPhone/iPad. [iA Writer](https://ia.net/writer) is an optional paid alternative. ChatGPT or Claude can assist with writing.  
-**Prerequisites:** Basic experience with files and folders; no programming or command-line knowledge required  
-**Teaching context:** RC15 – Pervasive Urbanism, Bartlett School of Architecture, UCL. Permanent resource, not tied to a particular teaching year  
-**Author:** RC15 Resources teaching team  
-**Verification:** Reviewed November 2026. The desktop and Working Copy–Obsidian iPhone workflows have been tested in practice by the resource maintainer; app-specific menus may vary between versions.
 
 ## Introduction
 
@@ -375,3 +371,7 @@ When moving between devices, **pull, edit, review changes, commit and push**. Ke
 - [Working Copy user guide](https://workingcopy.app/manual.html) — Git on iOS, Files integration and external editors
 - [Obsidian: how notes are stored](https://obsidian.md/help/data-storage) — Markdown vaults and local files
 - [VS Code custom instructions reference](https://code.visualstudio.com/docs/agents/reference/custom-instructions-reference) — examples of tool-specific AI instruction files
+
+## Practical notes
+
+- Prerequisites: Basic experience with files and folders; no programming or command-line knowledge required

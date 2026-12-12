@@ -1,12 +1,10 @@
 # Mapping Restaurants in Hackney with Google Places API
 
-Part of **RC15 Resources**, the permanent teaching library for Pervasive Urbanism.
-
+**Level:** Intermediate  
 **Software:** Python 3, Jupyter Notebook, Google Places API (New) and Google Maps Static API  
-**Exercise:** Find and map restaurants within **750 m of Hackney Central station**  
-**Output:** One restaurant dataset in memory, one Google map and an accompanying table of cuisine, relative price level and rating  
-**Development status:** Draft. Practical verification is partial; live API requests, map rendering and billing/attribution behaviour remain to be confirmed.
-**Verification status (14 November 2026):** Partially verified in practice, as confirmed by the resource maintainer. This status records prior practical use, not a new independent execution test; exact software versions and the scope of any remaining checks have not been supplied.
+**Topic:** Programming and data access
+
+Part of **RC15 Resources**, the permanent teaching library for Pervasive Urbanism.
 
 [Browse this topic](../README.md) | [Library home](../../../README.md)
 

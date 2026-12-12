@@ -1,17 +1,12 @@
 # Visibility and Viewshed Analysis in QGIS
 
+**Level:** Intermediate — familiarity with raster and vector layers is helpful  
+**Software:** QGIS and the Visibility Analysis plugin  
+**Topic:** Mapping and spatial analysis
+
 Part of **RC15 Resources**, the permanent teaching resource library for Pervasive Urbanism.
 
-**Software:** QGIS and the Visibility Analysis plugin  
-**Level:** Intermediate — familiarity with raster and vector layers is helpful  
-**Format:** Practical tutorial using an existing QGIS project and processing model  
-**Original collection:** `240217_ViewshedAnalysis`  
-**Verification status:** The supplied files and processing model have been inspected, but the workflow has **not yet been executed in QGIS**. Desktop testing and screenshots remain to be completed.
-
 [Browse this topic](../README.md) | [Library home](../../../README.md)
-
-**Related exercise:** [Terrain Analysis in QGIS — Slope, Aspect and Solar Orientation](../terrain-slope-aspect/README.md) uses a separate copy of the same sample terrain to investigate buildable gradients and solar orientation.
-
 
 ## Introduction: What can we see from here?
 
@@ -159,3 +154,7 @@ Useful references:
 - [QGIS Processing Model Designer documentation](https://docs.qgis.org/latest/en/docs/user_manual/processing/modeler.html)
 
 **Outstanding desktop work:** Load the QGIS project; verify raster properties, CRS and source paths; install the plugin and run the supplied model; check the saved output files and model settings; capture actual screenshots of the terrain, model, viewshed and comparison exercise. Only then confirm a tested QGIS/plugin version and finalise the illustrations.
+
+## Practical notes
+
+- Related exercise: [Terrain Analysis in QGIS — Slope, Aspect and Solar Orientation](../terrain-slope-aspect/README.md) uses a separate copy of the same sample terrain to investigate buildable gradients and solar orientation.

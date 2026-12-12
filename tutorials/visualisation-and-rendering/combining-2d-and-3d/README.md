@@ -1,12 +1,10 @@
 # Combining 2D and 3D in vvvv
 
-Part of **RC15 Resources**, the permanent tutorial library for Pervasive Urbanism.
-
+**Level:** Intermediate  
 **Software:** vvvv gamma  
-**Format:** Commented example patch  
-**Software version:** The patch references vvvv 2024.6; compatibility with newer versions has not been checked.  
-**Original collection:** 240309_Combining 2d and 3d  
-**Verification status (14 November 2026):** Partially verified in practice, as confirmed by the resource maintainer. The precise scope of practical verification and software versions has not yet been documented; outstanding checks are described below.
+**Topic:** Visualisation and rendering
+
+Part of **RC15 Resources**, the permanent tutorial library for Pervasive Urbanism.
 
 [Browse this topic](../README.md) | [Library home](../../../README.md)
 
@@ -19,3 +17,7 @@ Open **[Mixing2Dand3D.vl](Mixing2Dand3D.vl)** in vvvv. The patch contains commen
 Work through the patch and try changing the graphic elements and their transformations to understand how the 2D and 3D components interact. Keep the supplied **[MatCapSample02.png](MatCapSample02.png)** alongside the patch when downloading the example.
 
 **Further verification:** The maintainer confirms partial practical verification; compatibility with a current vvvv installation still needs to be checked. See the [editorial backlog](../../../EDITORIAL_BACKLOG.md) for the outstanding compatibility review.
+
+## Practical notes
+
+- Software version: The patch references vvvv 2024.6; compatibility with newer versions has not been checked.

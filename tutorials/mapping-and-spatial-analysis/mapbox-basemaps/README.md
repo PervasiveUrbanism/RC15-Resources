@@ -1,5 +1,9 @@
 # A better background map: Mapbox and QGIS
 
+**Level:** Beginner  
+**Software:** QGIS, Mapbox; ChatGPT with Mapbox DevKit  
+**Topic:** Mapping and spatial analysis
+
 [RC15 Resources](../../../README.md) · [Mapping and spatial analysis](../README.md)
 
 When preparing a map in QGIS, you often need a good-looking background quickly. OpenStreetMap is very useful while working, but its default colours, labels and level of detail are not always suitable for a presentation. Online mapping services offer an alternative: ready-made maps that you can customise without styling every street, building and park yourself.
@@ -8,9 +12,7 @@ When preparing a map in QGIS, you often need a good-looking background quickly. 
 
 We'll first bring a Mapbox map into QGIS. Once it is working, we'll use ChatGPT and Mapbox DevKit to adjust the style's appearance and compare the result with the original.
 
-**Verification status (14 November 2026):** Workflow verified in practice, as confirmed by the resource maintainer. This records practical use rather than a new independent test; exact software versions have not yet been documented.
-
-**You need:** QGIS, a [Mapbox account](https://www.mapbox.com/), and an internet connection. The second part uses ChatGPT with access to the **Mapbox DevKit** plugin. Mapbox services have usage limits and may incur charges.
+You need QGIS, a [Mapbox account](https://www.mapbox.com/), and an internet connection. The second part uses ChatGPT with access to the **Mapbox DevKit** plugin. Mapbox services have usage limits and may incur charges.
 
 ## 1. Bring a Mapbox map into QGIS
 
