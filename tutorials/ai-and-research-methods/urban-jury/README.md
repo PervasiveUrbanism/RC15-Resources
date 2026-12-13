@@ -30,7 +30,10 @@ Before you ask a model, spend a minute with the photograph. Where would you draw
 
 We will start with a single answer and turn it into a discussion between four AI agents. We will call this small Python application the **Urban Jury**. Its name is slightly misleading: there is no vote and no verdict. We want to find out which assumptions survive a discussion and which fall apart when we look for evidence.
 
-You will make three comparisons. First, does asking four different specialists reveal anything that a single answer missed? Second, do their arguments change when they read one another’s replies? Finally, what happens when we give them documents to consult?
+You will make three comparisons:
+-First, does asking four different specialists reveal anything that a single answer missed? 
+-Second, do their arguments change when they read one another’s replies?
+-Finally, what happens when we give them documents to consult?
 
 You choose the roles, so the discussion reflects your choices. No agent speaks for Berlin residents. If your question concerns how people use a particular entrance to the field, you may still need to go there and watch.
 
