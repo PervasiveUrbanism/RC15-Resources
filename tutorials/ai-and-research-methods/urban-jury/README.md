@@ -18,7 +18,7 @@ It looks like a compromise. But what have you assumed about the strip of land yo
 
 The airport closed in 2008 and the field opened to the public in 2010. In 2014, Berliners voted against development along its edges and in favour of preserving the field. A [preservation law](https://www.tempelhoferfeld.de/en/participate-get-involved/participation-model/) followed that June. Housing demand has kept the question in public debate. The [Berlin Senate’s dialogue and ideas competition](https://www.berlin.de/sen/stadtentwicklung/staedtebau/einzelprojekte/tempelhofer-feld/) is one example of how the city has explored possible futures for the site.
 
-<!— @ChatGPT:  I like the introduction. BUT: I think it’s better if you introduce the historical context first and then you describe to think about it with the help of an urban jury. —> 
+<!— @ChatGPT:  I like the introduction. BUT: I think it’s better if you introduce the historical context first and then you describe to think about it with the help of an urban jury. Maybe instead of a line, just describe the situation with sketching a project on sketching paper.—> 
 
 We will use the same question throughout this tutorial:
 
