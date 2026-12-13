@@ -31,15 +31,15 @@ Before you ask a model, spend a minute with the photograph. Where would you draw
 We will start with a single answer and turn it into a discussion between four AI agents. We will call this small Python application the **Urban Jury**. Its name is slightly misleading: there is no vote and no verdict. We want to find out which assumptions survive a discussion and which fall apart when we look for evidence.
 
 You will make three comparisons:
--First, does asking four different specialists reveal anything that a single answer missed? 
--Second, do their arguments change when they read one another’s replies?
--Finally, what happens when we give them documents to consult?
+- First, does asking four different specialists reveal anything that a single answer missed? 
+- Second, do their arguments change when they read one another’s replies?
+- Finally, what happens when we give them documents to consult?
 
 You choose the roles, so the discussion reflects your choices. No agent speaks for Berlin residents. If your question concerns how people use a particular entrance to the field, you may still need to go there and watch.
 
 ### Working with Codex
 
-We used ChatGPT to develop the prompts below. It helps to discuss the project in a chat before asking a coding agent to build it. For example, ask how you could tell whether the agents had influenced one another. The answer might suggest a design decision: save their independent replies **before** they see anyone else’s. That decision becomes part of your brief to Codex.
+We used ChatGPT to develop the prompts below. *It helps to discuss the project in a chat before asking a coding agent to build it.* For example, ask how you could tell whether the agents had influenced one another. The answer might suggest a design decision: save their independent replies **before** they see anyone else’s. That decision becomes part of your brief to Codex.
 
 There are two conversations to keep apart. **You talk to Codex** about the software. **Your Python application talks to a language model** about Berlin. A reply in the Codex chat is not a result from your application.
 
