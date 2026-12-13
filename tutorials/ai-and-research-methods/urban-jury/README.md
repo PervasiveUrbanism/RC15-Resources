@@ -59,6 +59,7 @@ The [reference project](urban-jury/README.md) shows one implementation of the ea
 ## 1. Ask the question once
 
 If four agents eventually give us a long, impressive discussion, how will we know whether it was worth the effort? We need a short answer to compare it with.
+<!— @ChatGPT:  that is asking too much. How will students have an answer if they barely know the project. The jury is exactly there to discuss and discover question.—> 
 
 Create a folder called `urban-jury`, open it as a project in Codex and start a conversation there.
 
