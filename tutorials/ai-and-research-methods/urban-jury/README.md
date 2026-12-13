@@ -45,7 +45,10 @@ We used ChatGPT to develop the prompts below.
 
 For example, ask how you could tell whether the agents had influenced one another. The answer might suggest a design decision: save their independent replies **before** they see anyone else’s. That decision becomes part of your brief to Codex.
 
-There are two conversations to keep apart. **You talk to Codex** about the software. **Your Python application talks to a language model** about Berlin. A reply in the Codex chat is not a result from your application.
+There are two conversations to keep apart. 
+- **You talk to Codex** about the software. 
+- **Your Python application talks to a language model** about Berlin. 
+A reply in the Codex chat is not a result from your application.
 
 Use the numbered prompts one at a time in the same project. Whenever a prompt asks for a plan, read it before authorising changes. If you use Git, commit each working version so you can return to it. You can also keep a copy on GitHub, excluding credentials and private research records.
 
