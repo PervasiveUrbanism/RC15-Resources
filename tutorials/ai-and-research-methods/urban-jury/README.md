@@ -39,7 +39,11 @@ You choose the roles, so the discussion reflects your choices. No agent speaks f
 
 ### Working with Codex
 
-We used ChatGPT to develop the prompts below. *It helps to discuss the project in a chat before asking a coding agent to build it.* For example, ask how you could tell whether the agents had influenced one another. The answer might suggest a design decision: save their independent replies **before** they see anyone else’s. That decision becomes part of your brief to Codex.
+We used ChatGPT to develop the prompts below. 
+
+*It helps to discuss the project in a chat before asking a coding agent to build it.* 
+
+For example, ask how you could tell whether the agents had influenced one another. The answer might suggest a design decision: save their independent replies **before** they see anyone else’s. That decision becomes part of your brief to Codex.
 
 There are two conversations to keep apart. **You talk to Codex** about the software. **Your Python application talks to a language model** about Berlin. A reply in the Codex chat is not a result from your application.
 
