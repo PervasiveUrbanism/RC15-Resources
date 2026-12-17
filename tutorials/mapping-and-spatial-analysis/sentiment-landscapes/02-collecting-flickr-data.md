@@ -57,6 +57,8 @@ Flickr may also provide an API *secret*. The plugin documentation asks for an AP
 
 **Keep credentials private.** Do not put your API key or secret into a public GitHub repository, screenshots, shared project files or tutorial submissions. If Flickr changes its approval process, follow its current guidance rather than assuming a key will be issued immediately.
 
+<!-- @ChatGPT: Please revise the api section with the latest info on flickr, i think you have to pay for it now.-->
+
 References: [Flickr API keys](https://www.flickr.com/services/api/misc.api_keys.html) and [Flickr developer guide](https://www.flickr.com/services/developer/api/).
 
 ## 2.4 Define the area of interest
@@ -71,7 +73,13 @@ The plugin defines its search using a **bounding box**: a rectangle described by
 
 Use QGIS to identify the approximate coordinates of your chosen rectangle and check that it covers the intended neighbourhood. Record the bounds you use: you will need them to understand and reproduce your results later.
 
-**Checkpoint:** you can explain which part of London your four boundaries describe. A bounding box is not necessarily the same as an administrative neighbourhood boundary; we will work with the rectangle for this exercise.
+<!-- @chatgpt: put this image in: "C:\Users\VincentNowak\Dropbox\UCL RC15 Skill Resources\RC15-Resources\tutorials\mapping-and-spatial-analysis\sentiment-landscapes\Images\Grid.png"
+
+also explain that it's also possible to get the coordinates of a boundinx bon in open street maps. alsothouh not nessesary for this escecise, it's good to know since it's very convenient
+
+put this mage in: "C:\Users\VincentNowak\Dropbox\UCL RC15 Skill Resources\RC15-Resources\tutorials\mapping-and-spatial-analysis\sentiment-landscapes\Images\OSM.png"
+-->
+
 
 ## 2.5 Create an empty SpatiaLite database
 
@@ -89,7 +97,7 @@ You should now see the database in the Browser, even though it does not contain 
 
 The database creation procedure is documented in the [QGIS SpatiaLite training manual](https://docs.qgis.org/3.44/en/docs/training_manual/databases/spatialite.html).
 
-**Checkpoint:** the `flickr_photos.sqlite` file exists in your project folder and QGIS recognises it as a SpatiaLite database.
+
 
 ## 2.6 Download the photograph locations
 
@@ -101,15 +109,18 @@ Now open **Web → Flickr Metadata Downloader**. The plugin author's published w
 4. Enter the bounding coordinates of your area of interest, paying attention to latitude versus longitude.
 5. Press **Start** to download the public photograph metadata.
 
+<!-- @chatGPT: add this image: "C:\Users\VincentNowak\Dropbox\UCL RC15 Skill Resources\RC15-Resources\tutorials\mapping-and-spatial-analysis\sentiment-landscapes\Images\FlickrDownloader.png"-->
+
 The plugin writes a new SpatiaLite table containing geographic point locations and attributes. According to its documentation, these include coordinates, user IDs, dates, tags and a small-thumbnail URL. The precise fields available can depend on the plugin version and returned records.
 
 Allow the request to complete. For a first attempt, use a small area and check whether the table is created before trying a much larger search. API availability, service limits and how complete the returned records are may affect the result.
 
-**Checkpoint:** the new table appears in your SpatiaLite database, and you can add it as a point layer in QGIS.
 
 ## 2.7 Explore what you collected
 
 Add the new photo layer to the QGIS map if it has not been added automatically. Zoom to its extent and open its **Attribute Table**.
+
+<!-- @chatGPT: add this image here: "C:\Users\VincentNowak\Dropbox\UCL RC15 Skill Resources\RC15-Resources\tutorials\mapping-and-spatial-analysis\sentiment-landscapes\Images\FlickrDatabase.png"-->
 
 Look at how the data is organised. **Each row represents a photograph record**, with attributes describing that photograph and a geographic location that QGIS can display as a point.
 
@@ -126,17 +137,6 @@ Save the QGIS project after checking the layer. Record your download date, area 
 
 *Example from the supplied archive. Your own dataset, number of points and map appearance will differ.*
 
-## 2.8 If the download does not work
-
-**The plugin is missing.** Check that experimental plugins are visible and that you are using a supported QGIS 3 version. Consult the [plugin listing](https://plugins.qgis.org/plugins/flickrdl/) for published versions and installation information.
-
-**Flickr rejects the request.** Recheck your API key and whether Flickr has granted access. Do not publish the key while asking for help. Network access, API restrictions and service changes may also prevent the request from succeeding.
-
-**No photographs are returned.** Check that west/east and south/north were entered correctly. Try a different small area with known photographic activity, and confirm that the bounds use longitude and latitude rather than projected map coordinates.
-
-**The plugin cannot write the database.** Check that the selected file is a *created SpatiaLite database*, not an arbitrary empty SQLite file, and that you have permission to write to its folder.
-
-**You cannot obtain an API key or the plugin is temporarily unusable.** Continue the learning pathway using the supplied example data, `london_photos.csv`, in this resource folder. The next chapter can demonstrate spatial aggregation with existing records. This fallback preserves the main objective of the tutorial without requiring everyone to solve an external service problem first.
 
 ## What you have learned
 

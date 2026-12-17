@@ -25,7 +25,7 @@ We will prepare two complementary views:
 
 Both can be assembled in Illustrator. They should use the same study boundary, dataset and height transformation, even if they employ different visual languages.
 
-**Checkpoint:** you can describe in one sentence what a peak represents, and you know which visual elements are primary and which are only contextual.
+
 
 ## 5.2 Add geographical context — choose one approach
 
@@ -41,7 +41,6 @@ Create a **Print Layout** with the same area of interest and an explicitly chose
 
 This option is usually easiest for beginners because QGIS already knows the positions of the geographic features. **The export is not automatically aligned with the Rhino drawing**: you must establish a matching extent and scale when composing the two outputs. A particularly dependable method is to carry the same study-area boundary or registration corners into both the QGIS and Rhino drawings, and use them to align the graphics in Illustrator.
 
-**Checkpoint:** you can identify at least two corresponding places or boundary corners in the QGIS map and in your Rhino model.
 
 ### Option B — Bring OpenStreetMap vectors into Grasshopper with Heron
 
@@ -55,7 +54,7 @@ Check that the same Earth Anchor Point and geographic reference are used for bot
 
 OSM gives you considerable control over linework, but it also introduces decisions about feature filtering and styling. Do not import every available object merely because it exists.
 
-**Checkpoint:** selected OSM features align with the underlying geographical footprint of the landscape.
+
 
 ### Option C — Use aerial imagery
 
@@ -65,7 +64,6 @@ Use an image with a **known geographic extent**, preferably exported from a QGIS
 
 Place the image on a flat surface or keep it as a separate Illustrator background, ensuring that its corners match the same study-area registration points. The archive contains `Rhino/assets/aerial_0.jpg` as a visual reference, but do not assume it is georeferenced or matches a newly collected study extent.
 
-**Checkpoint:** the aerial image matches the intended area without arbitrary stretching. Check its licence and attribution before publication.
 
 ## 5.3 Generate contour lines in Grasshopper
 
@@ -87,9 +85,9 @@ Preview the curves with the surface temporarily hidden. Are the contours concent
 
 A technical distinction matters here: **normal contour curves remain at their respective Z elevations**. They are not automatically a flat map. We will flatten or project them when preparing the two-dimensional drawing.
 
-**Checkpoint:** changing the contour interval changes the spacing between sections, while the position and size of the underlying surface remain unchanged.
 
-Reference: [Grasshopper Contour (ex)](https://grasshopperdocs.com/components/grasshopperintersect/contourex.html).
+
+
 
 ## 5.4 Experiment with one highlighted contour
 
@@ -125,7 +123,7 @@ Bake the geometry you actually intend to keep. In Grasshopper, the standard way 
 
 Hide the Grasshopper previews after baking and inspect the result in Rhino. Avoid baking repeatedly into the same layers without checking for duplicates. Save your Rhino document.
 
-**Checkpoint:** the surface and selected linework can be selected directly in Rhino after Grasshopper preview is disabled.
+
 
 ## 5.6 Make a two-dimensional drawing
 
@@ -149,7 +147,7 @@ For a plan of equal-value contour lines, use the actual contour curves generated
 
 This produces a top-down graphic in which the contour shapes retain their geographic X/Y positions and can align with streets or a background map. **Do not rely on Make2D alone to generate contours that were never computed.**
 
-**Checkpoint:** you have a clean oblique drawing and/or a flat plan of contours, with no unwanted duplicate lines.
+
 
 ## 5.7 Export the drawing to Illustrator
 
@@ -175,11 +173,11 @@ Add a concise legend explaining that the heightfield represents **counts of geol
 
 Also include a short source note identifying Flickr as the platform and the date of collection. Credit map or imagery sources according to their licences.
 
-![Archived image composition](Images/Heightfield%202.png)
+<!-- @ChatGPT: add this image: "C:\Users\VincentNowak\Dropbox\UCL RC15 Skill Resources\RC15-Resources\tutorials\mapping-and-spatial-analysis\sentiment-landscapes\Images\Heightfield 1.png"-->
 
-*An archived representation from the project files; use it as a reference for graphic experimentation, not as an exact template.*
 
-**Checkpoint:** someone unfamiliar with the exercise can recognise the study area and correctly explain what a peak represents.
+
+
 
 ## 5.9 Review what the landscape reveals — and what it does not
 
@@ -199,4 +197,4 @@ Your complete workflow is now:
 
 That same process can be adapted to other geographical datasets. An optional later extension will explore how to enrich point records with additional numerical attributes — for example, photograph favourites — and how to aggregate **averages** instead of simply counting observations.
 
-> **Technical status:** This chapter draws on the supplied project archive and documented Rhino/Heron/Grasshopper tools. The complete combination of QGIS map alignment, OSM or raster imports, contours, Make2D and Illustrator export has **not been tested end to end** in the recorded software environment. Check the results at each stage rather than assuming that archival project settings transfer automatically.
+

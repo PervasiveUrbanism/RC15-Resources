@@ -20,13 +20,13 @@ We need **Rhino 8**, its visual-programming environment **Grasshopper**, and the
 
 Install Heron through Rhino's **PackageManager** (search for `Heron`), then restart Rhino if the installation requests it. Open Grasshopper and confirm that the Heron components are available. For a reproducible exercise, note your Rhino and Heron versions.
 
-(@ChatGPT: please check if the package manager gives the correct version. In my case it did not. It’s better to get it directly from GitHub. Please add the link.)
+<!-- @ChatGPT: please check if the package manager gives the correct version. In my case it did not. It’s better to get it directly from GitHub. Please add the link.-->
 
 Start a **new Rhino document** and set its units to **metres**, since we will be working with a city-sized area. Open an empty Grasshopper definition and save it in your working folder as `Sentiment-Landscape.gh`.
 
 Heron's [project documentation](https://github.com/blueherongis/Heron) explains its geographic conversion tools. The archived definition records Heron 0.4.4 and Rhino 8.18, but these are **source-file versions**, not a newly tested compatibility combination. The exact component appearance may differ between installations.
 
-**Checkpoint:** Grasshopper opens, the Heron tab is present, and the Rhino document units are metres.
+
 
 ## 4.2 Understand the input CSV
 
@@ -59,7 +59,7 @@ Use three temporary panels to inspect your **longitude**, **latitude** and **cou
 
 > **Keep all zero-count cells.** Deleting them would create gaps in the rectangular lattice and could prevent Grasshopper from generating a correct surface.
 
-**Checkpoint:** the lists contain the same number of records, and you can identify a known CSV row correctly in Grasshopper.
+<!-- @Chatgpt: put this in: "C:\Users\VincentNowak\Dropbox\UCL RC15 Skill Resources\RC15-Resources\tutorials\mapping-and-spatial-analysis\sentiment-landscapes\Images\GH definintion.png"-->
 
 ## 4.4 Position the points geographically with Heron
 
@@ -76,7 +76,6 @@ Heron provides the conversion between these systems.
 
 At this point, **all points should lie on a flat plane**. Zoom to the geometry in Rhino. You should recognise the rectangular extent of the study area, even though only the cell centres are visible. Measure a few neighbouring distances; for a 200-metre grid they should be approximately 200 metres apart in a correctly configured metre-based model. Projection and Earth Anchor settings can introduce small differences, so do not assume exactly 200.000 metres.
 
-**Checkpoint:** you can see a regularly spaced, planar point grid in Rhino. Fix unexpected geographic positions *before* adding height.
 
 ## 4.5 Turn photograph counts into elevation
 
@@ -96,7 +95,9 @@ The result is an elevated point field: each cell centre remains at the correct X
 
 For a first exercise, preserve **zero counts as zero elevation**. Depending on the output of `Bounds`, you may need to construct the source domain starting at zero rather than letting the minimum positive count map to the lowest height. If all counts are identical, there is no meaningful numerical range to remap: give the points a constant height instead.
 
-**Checkpoint:** compare a high-count cell and a zero-count cell. Their elevations should reflect the chosen mapping, while their X/Y positions should not change.
+<!-- @chatgpt: add this: "C:\Users\VincentNowak\Dropbox\UCL RC15 Skill Resources\RC15-Resources\tutorials\mapping-and-spatial-analysis\sentiment-landscapes\Images\move up.png"-->
+
+ 
 
 ## 4.6 Arrange the grid before creating the surface
 
@@ -126,7 +127,7 @@ number of columns × number of rows
 
 The archived `CentrHeron3.csv` has **2,847 positions, arranged 73 × 39**. That is an example of a complete rectangular lattice, but your dataset may have different dimensions.
 
-**Checkpoint:** every expected grid position exists, the list order is regular, and the number of points matches the product of the row and column counts.
+
 
 ## 4.7 Fit a continuous surface
 
@@ -140,7 +141,7 @@ Grasshopper's **Surface From Points** component creates a surface from a regular
 
 If the points are ordered row by row, test the U count against your actual list orientation. If the surface twists or refuses to build, inspect the point order, count and Grasshopper data-tree structure before changing the heights. A successful surface requires a complete, ordered point grid; **Flatten** may be appropriate if the points are currently divided into branches, but only after verifying their intended sequence.
 
-Reference: [Surface From Points — inputs and outputs](https://grasshopperdocs.com/components/grasshoppersurface/surfaceFromPoints.html).
+<!-- @ChatGPT: add this image: "C:\Users\VincentNowak\Dropbox\UCL RC15 Skill Resources\RC15-Resources\tutorials\mapping-and-spatial-analysis\sentiment-landscapes\Images\Rhino Screenhsopt.png" -->
 
 The surface creates a continuous shape **between discrete sample locations**. It is a modelled visualisation of aggregated counts, not a measured elevation surface and not a claim about precise values at unsampled locations.
 
