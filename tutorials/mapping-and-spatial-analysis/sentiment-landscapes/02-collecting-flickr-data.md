@@ -1,33 +1,22 @@
 # 2. Collecting Flickr Data in QGIS
 
 **Level:** Intermediate  
-**Software:** QGIS, Flickr API  
+**Software:** QGIS, Flickr API (optional)  
 **Topic:** Mapping and spatial analysis
 
 [← Chapter 1: From Points to Landscapes](01-introduction.md) · [Density Landscapes overview](README.md)
 
-In the introduction, we discussed how thousands of overlapping geographical points can be transformed into a landscape. Our first practical task is to obtain those points.
+We need a map of photograph locations, not the photographs themselves. You can use the London records supplied with this tutorial or collect your own from Flickr.
 
-We will use **Flickr**, a photography platform where some public photographs have geographic coordinates. With a QGIS plugin, we can collect their metadata for a chosen area and store the results as a spatial database. We are collecting **information about photographs**, not downloading an archive of full-resolution photographs.
-
-At the end of this chapter you should have a QGIS project and a **SpatiaLite database** containing geolocated photograph records. In the next chapter we will divide the same area into a grid and count the photographs in each cell.
-
-> **Compatibility note (October 2026):** The steps below follow the [Flickr Metadata Downloader project instructions](https://github.com/samanbey/flickrdl), the [QGIS plugin listing](https://plugins.qgis.org/plugins/flickrdl/) and QGIS documentation. The plugin's published version is 0.8 (16 January 2026), listed for QGIS 3.x.
+**You do not need a paid account to complete the exercise.** [Flickr requires a Pro subscription to request a new API key](https://www.flickrhelp.com/hc/en-us/articles/4404070036884-Flickr-API). If you don’t already have a working key or a Pro account, use the supplied data. Both routes lead to the same grid analysis.
 
 ## 2.1 Prepare a working folder
 
-Create a folder on your computer for this exercise. For example:
+Create a folder called `Density-Landscapes` with a subfolder called `data`. Open a new project in QGIS and save it as `Density-Landscapes.qgz` in the main folder.
 
-```text
-Density-Landscapes/
-├── Density-Landscapes.qgz
-└── data/
-    └── flickr_photos.sqlite
-```
+**To use the London data**, open [london_photos.csv](Qgis/london_photos.csv) on GitHub and choose **Download raw file**. Save it in `data` and go straight to [Chapter 3, section 3.1](03-spatial-density-qgis.md#31-start-with-the-photograph-point-layer). Skip the plugin and database setup.
 
-The `.qgz` project and the `.sqlite` database will be created in the following steps. Keeping them together makes it easier to move the project to another computer and reduces broken file paths.
-
-Open **QGIS 3**, create a new project and save it as `Density-Landscapes.qgz` in your working folder. The accompanying archive in this repository contains an older example project, but we will build our own rather than simply opening the finished result.
+**To collect your own points**, continue below. The [QGIS plugin listing](https://plugins.qgis.org/plugins/flickrdl/) identifies version 0.8 as experimental and intended for QGIS 3.x.
 
 ## 2.2 Install Flickr Metadata Downloader
 
@@ -48,18 +37,11 @@ An **Application Programming Interface (API)** allows one program to request inf
 
 Flickr requires an **API key** to identify the application making requests. You do not need to write code to use this key with the plugin.
 
-1. Create or sign in to a Flickr account at [flickr.com](https://www.flickr.com/).
-2. Open the [Flickr API key application page](https://www.flickr.com/services/api/misc.api_keys.html).
-3. Follow the application process and describe your intended **non-commercial educational use** accurately. Approval and access are controlled by Flickr.
-4. Keep the issued API key available for the next step.
+If you already have a working key for this use, continue to section 2.4. Otherwise, sign in to your Flickr Pro account and open the [API key application](https://www.flickr.com/services/api/misc.api_keys.html). Choose **Apply for Non-Commercial Key** for this non-commercial exercise. Explain which data you want and why. For example:
 
-Flickr may also provide an API *secret*. The plugin documentation asks for an API key; do not enter the secret unless an explicitly documented field requires it.
+> I’m mapping the distribution of public, geotagged photographs in London for an urban design exercise. I’ll count the records in each 200-metre square and draw the results as a landscape.
 
-**Keep credentials private.** Do not put your API key or secret into a public GitHub repository, screenshots, shared project files or tutorial submissions. If Flickr changes its approval process, follow its current guidance rather than assuming a key will be issued immediately.
-
-<!-- @ChatGPT: Please revise the api section with the latest info on flickr, i think you have to pay for it now.-->
-
-References: [Flickr API keys](https://www.flickr.com/services/api/misc.api_keys.html) and [Flickr developer guide](https://www.flickr.com/services/developer/api/).
+Flickr reviews applications. If you are waiting for approval, use the London file in section 2.1. The downloader needs the key, not the secret. Keep both out of screenshots, shared files and GitHub.
 
 ## 2.4 Define the area of interest
 
@@ -71,15 +53,17 @@ The plugin defines its search using a **bounding box**: a rectangle described by
 - **South / north** refer to **latitude**.
 - West must be smaller than east, and south smaller than north.
 
-Use QGIS to identify the approximate coordinates of your chosen rectangle and check that it covers the intended neighbourhood. Record the bounds you use: you will need them to understand and reproduce your results later.
+Find your study area in QGIS. In section 2.6 you can mark a rectangle directly on the map. If you record the bounds by hand, use longitude and latitude in decimal degrees, not projected coordinates in metres.
 
-<!-- @chatgpt: put this image in: "C:\Users\VincentNowak\Dropbox\UCL RC15 Skill Resources\RC15-Resources\tutorials\mapping-and-spatial-analysis\sentiment-landscapes\Images\Grid.png"
+![QGIS map showing the London study area on either side of the Thames](Images/Grid.png)
 
-also explain that it's also possible to get the coordinates of a boundinx bon in open street maps. alsothouh not nessesary for this escecise, it's good to know since it's very convenient
+*Use the bends of the Thames to locate the area. The grid shown here comes later, in Chapter 3.*
 
-put this mage in: "C:\Users\VincentNowak\Dropbox\UCL RC15 Skill Resources\RC15-Resources\tutorials\mapping-and-spatial-analysis\sentiment-landscapes\Images\OSM.png"
--->
+You can also read the four coordinates directly from [OpenStreetMap](https://www.openstreetmap.org/export). Zoom to your neighbourhood, select **Export**, then **Manually select a different area**. Drag the corners of the rectangle to adjust it. The numbers above and below the box in the sidebar are the northern and southern latitudes. The numbers to the left and right are the western and eastern longitudes. Keep any minus signs. There is no need to download the map.
 
+![OpenStreetMap Export panel and a rectangular selection with adjustable corners](Images/OSM.png)
+
+*The arrows show where to adjust the rectangle and read its limits. Map © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright).*
 
 ## 2.5 Create an empty SpatiaLite database
 
@@ -97,8 +81,6 @@ You should now see the database in the Browser, even though it does not contain 
 
 The database creation procedure is documented in the [QGIS SpatiaLite training manual](https://docs.qgis.org/3.44/en/docs/training_manual/databases/spatialite.html).
 
-
-
 ## 2.6 Download the photograph locations
 
 Now open **Web → Flickr Metadata Downloader**. The plugin author's published workflow is:
@@ -109,18 +91,21 @@ Now open **Web → Flickr Metadata Downloader**. The plugin author's published w
 4. Enter the bounding coordinates of your area of interest, paying attention to latitude versus longitude.
 5. Press **Start** to download the public photograph metadata.
 
-<!-- @chatGPT: add this image: "C:\Users\VincentNowak\Dropbox\UCL RC15 Skill Resources\RC15-Resources\tutorials\mapping-and-spatial-analysis\sentiment-landscapes\Images\FlickrDownloader.png"-->
+![Flickr Metadata Downloader with fields for the database, table and four bounds](Images/FlickrDownloader.png)
+
+*The example coordinates are outside London. Replace all four values with your own bounds, or use Mark on canvas to select the area in QGIS.*
 
 The plugin writes a new SpatiaLite table containing geographic point locations and attributes. According to its documentation, these include coordinates, user IDs, dates, tags and a small-thumbnail URL. The precise fields available can depend on the plugin version and returned records.
 
 Allow the request to complete. For a first attempt, use a small area and check whether the table is created before trying a much larger search. API availability, service limits and how complete the returned records are may affect the result.
 
-
 ## 2.7 Explore what you collected
 
 Add the new photo layer to the QGIS map if it has not been added automatically. Zoom to its extent and open its **Attribute Table**.
 
-<!-- @chatGPT: add this image here: "C:\Users\VincentNowak\Dropbox\UCL RC15 Skill Resources\RC15-Resources\tutorials\mapping-and-spatial-analysis\sentiment-landscapes\Images\FlickrDatabase.png"-->
+![QGIS attribute table with a separate row for each photograph](Images/FlickrDatabase.png)
+
+*Compare two rows. Can you find photographs taken at the same location on different dates?*
 
 Look at how the data is organised. **Each row represents a photograph record**, with attributes describing that photograph and a geographic location that QGIS can display as a point.
 
@@ -137,9 +122,4 @@ Save the QGIS project after checking the layer. Record your download date, area 
 
 *Example from the supplied archive. Your own dataset, number of points and map appearance will differ.*
 
-
-## What you have learned
-
-You have defined a study area, accessed a public online data source through an API, stored geographic information in a spatial database and examined the resulting point layer. At this stage, the map still displays individual photograph locations.
-
-In **Chapter 3 — Analysing Spatial Density in QGIS**, we will create a regular grid and count how many photographs fall within each cell. That transformation turns a crowded point map into a series of numerical values from which we can build our landscape.
+[Continue to Chapter 3: Analysing Spatial Density in QGIS](03-spatial-density-qgis.md)

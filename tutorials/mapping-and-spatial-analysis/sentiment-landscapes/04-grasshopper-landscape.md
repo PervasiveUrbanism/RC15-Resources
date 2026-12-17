@@ -1,7 +1,7 @@
 # 4. Building a 3D Landscape in Grasshopper
 
 **Level:** Intermediate  
-**Software:** Rhino, Grasshopper  
+**Software:** Rhino, Grasshopper with Heron  
 **Topic:** Mapping and spatial analysis
 
 [← Chapter 3: Analysing Spatial Density](03-spatial-density-qgis.md) · [Density Landscapes overview](README.md)
@@ -18,15 +18,13 @@ In this chapter, we will use those numbers to construct a **three-dimensional la
 
 We need **Rhino 8**, its visual-programming environment **Grasshopper**, and the **Heron** plugin. Heron provides tools for translating real-world geographical coordinates into Rhino coordinates. The archived definition, [`Rhino/Heron.gh`](Rhino/Heron.gh), is available for inspection; it is not necessary to open that complex file before understanding the basic process.
 
-Install Heron through Rhino's **PackageManager** (search for `Heron`), then restart Rhino if the installation requests it. Open Grasshopper and confirm that the Heron components are available. For a reproducible exercise, note your Rhino and Heron versions.
+Start with the [Heron releases on GitHub](https://github.com/blueherongis/Heron/releases). The archived definition used Heron 0.4.4 with Rhino 8.18. You do not need to match those versions to build your own definition.
 
-<!-- @ChatGPT: please check if the package manager gives the correct version. In my case it did not. It’s better to get it directly from GitHub. Please add the link.-->
+1. Read the release notes and check the minimum Rhino version. Under **Assets**, choose the `.yak` package for your operating system (`win` or `mac`), not the source code.
+2. Install the package using [McNeel’s Yak installer](https://developer.rhino3d.com/en/guides/yak/yak-cli-reference/). If you use Rhino’s **PackageManager** instead, check the version before installing. In the original exercise it offered a different build.
+3. Restart Rhino and open Grasshopper. Search for **Set EarthAnchorPoint** and **Decimal Degrees to XY**. If either is missing, check the installed version before proceeding.
 
-Start a **new Rhino document** and set its units to **metres**, since we will be working with a city-sized area. Open an empty Grasshopper definition and save it in your working folder as `Sentiment-Landscape.gh`.
-
-Heron's [project documentation](https://github.com/blueherongis/Heron) explains its geographic conversion tools. The archived definition records Heron 0.4.4 and Rhino 8.18, but these are **source-file versions**, not a newly tested compatibility combination. The exact component appearance may differ between installations.
-
-
+Start a new Rhino document in **metres** and save an empty Grasshopper definition as `Density-Landscape.gh` in your working folder.
 
 ## 4.2 Understand the input CSV
 
@@ -59,7 +57,9 @@ Use three temporary panels to inspect your **longitude**, **latitude** and **cou
 
 > **Keep all zero-count cells.** Deleting them would create gaps in the rectangular lattice and could prevent Grasshopper from generating a correct surface.
 
-<!-- @Chatgpt: put this in: "C:\Users\VincentNowak\Dropbox\UCL RC15 Skill Resources\RC15-Resources\tutorials\mapping-and-spatial-analysis\sentiment-landscapes\Images\GH definintion.png"-->
+![Grasshopper definition with separate branches for coordinates and counts](Images/GH%20definintion.png)
+
+*Follow the upper wires to Heron and the lower wires to the height calculation. The branches meet at Move. The original count was at index 10 (the eleventh column). Check your own header before choosing an index.*
 
 ## 4.4 Position the points geographically with Heron
 
@@ -75,7 +75,6 @@ Heron provides the conversion between these systems.
 [Heron's documentation](https://github.com/blueherongis/Heron) notes that setting the Earth Anchor Point is important for its geographic tools. Its **Decimal Degrees to XY** component expects WGS84 longitude and latitude, so the EPSG:4326 export from QGIS was deliberate.
 
 At this point, **all points should lie on a flat plane**. Zoom to the geometry in Rhino. You should recognise the rectangular extent of the study area, even though only the cell centres are visible. Measure a few neighbouring distances; for a 200-metre grid they should be approximately 200 metres apart in a correctly configured metre-based model. Projection and Earth Anchor settings can introduce small differences, so do not assume exactly 200.000 metres.
-
 
 ## 4.5 Turn photograph counts into elevation
 
@@ -95,9 +94,9 @@ The result is an elevated point field: each cell centre remains at the correct X
 
 For a first exercise, preserve **zero counts as zero elevation**. Depending on the output of `Bounds`, you may need to construct the source domain starting at zero rather than letting the minimum positive count map to the lowest height. If all counts are identical, there is no meaningful numerical range to remap: give the points a constant height instead.
 
-<!-- @chatgpt: add this: "C:\Users\VincentNowak\Dropbox\UCL RC15 Skill Resources\RC15-Resources\tutorials\mapping-and-spatial-analysis\sentiment-landscapes\Images\move up.png"-->
+![Remap Numbers, Unit Z and Move connected to a mesh construction in Grasshopper](Images/move%20up.png)
 
- 
+*Follow the wire from Remap Numbers through Unit Z to Move. The original definition uses a height range of 50–6,000 and builds a mesh. For this exercise, start with 0–200 and use Surface From Points below.*
 
 ## 4.6 Arrange the grid before creating the surface
 
@@ -115,7 +114,7 @@ Think of a small grid with **four columns and three rows**:
 
 This is a conceptual example, not a required indexing system. The exact list direction depends on the intended Grasshopper surface U direction. The essential point is to use **one consistent traversal** of the rectangle.
 
-If the CSV contains `row_index` and `column_index`, sort or reconstruct the list using those identifiers. Do not trust the original QGIS export order without checking it. If your file lacks these fields, return to QGIS and generate or retain explicit row/column identifiers, or develop a carefully checked spatial sort using the grid positions. Do not rely on a simple latitude sort where the geographic conversion introduces small offsets.
+If the CSV contains `row_index` and `col_index` (sometimes called `column_index`), sort or reconstruct the list using those identifiers. Do not trust the original QGIS export order without checking it. If your file lacks these fields, return to QGIS and generate or retain explicit row/column identifiers, or develop a carefully checked spatial sort using the grid positions. Do not rely on a simple latitude sort where the geographic conversion introduces small offsets.
 
 Preview numbered points or join a sample row with a **Polyline** to confirm that successive list items follow one logical direction across the grid.
 
@@ -126,8 +125,6 @@ number of columns × number of rows
 ```
 
 The archived `CentrHeron3.csv` has **2,847 positions, arranged 73 × 39**. That is an example of a complete rectangular lattice, but your dataset may have different dimensions.
-
-
 
 ## 4.7 Fit a continuous surface
 
@@ -141,7 +138,9 @@ Grasshopper's **Surface From Points** component creates a surface from a regular
 
 If the points are ordered row by row, test the U count against your actual list orientation. If the surface twists or refuses to build, inspect the point order, count and Grasshopper data-tree structure before changing the heights. A successful surface requires a complete, ordered point grid; **Flatten** may be appropriate if the points are currently divided into branches, but only after verifying their intended sequence.
 
-<!-- @ChatGPT: add this image: "C:\Users\VincentNowak\Dropbox\UCL RC15 Skill Resources\RC15-Resources\tutorials\mapping-and-spatial-analysis\sentiment-landscapes\Images\Rhino Screenhsopt.png" -->
+![Rhino viewport showing a rectangular grid rising into several sharp peaks](Images/Rhino%20Screenhsopt.png)
+
+*The original mesh shows how a few high counts can dominate the view. Compare the positions of your peaks with the darkest cells on your QGIS map.*
 
 The surface creates a continuous shape **between discrete sample locations**. It is a modelled visualisation of aggregated counts, not a measured elevation surface and not a claim about precise values at unsampled locations.
 
@@ -169,6 +168,6 @@ If your definition fails, check the workflow in stages: **CSV values → geograp
 
 We now have a three-dimensional surface whose height reflects the **number of recorded photographs per geographical grid cell**.
 
-In **Chapter 5 — Representing the Landscape**, we will explore ways of bringing the city back into the image: a QGIS map export, OpenStreetMap vectors through Heron or aerial imagery. We will also generate contour curves, bake the geometry into Rhino, prepare a 2D drawing and bring it into Illustrator for the final graphic composition.
+In [Chapter 5 — Representing the Landscape](05-representing-the-landscape.md), we will explore ways of bringing the city back into the image: a QGIS map export, OpenStreetMap vectors through Heron or aerial imagery. We will also generate contour curves, bake the geometry into Rhino, prepare a 2D drawing and bring it into Illustrator for the final graphic composition.
 
 The central principle remains the same: **location determines X/Y, aggregated data determines Z, and our representation choices determine how the resulting landscape is perceived**.

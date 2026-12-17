@@ -25,8 +25,6 @@ We will prepare two complementary views:
 
 Both can be assembled in Illustrator. They should use the same study boundary, dataset and height transformation, even if they employ different visual languages.
 
-
-
 ## 5.2 Add geographical context — choose one approach
 
 The landscape was constructed in Rhino coordinates using Heron. Any map we place beneath it must refer to **the same geographic location and coordinate reference**. An attractive map that is shifted or stretched relative to the peaks is misleading.
@@ -41,7 +39,6 @@ Create a **Print Layout** with the same area of interest and an explicitly chose
 
 This option is usually easiest for beginners because QGIS already knows the positions of the geographic features. **The export is not automatically aligned with the Rhino drawing**: you must establish a matching extent and scale when composing the two outputs. A particularly dependable method is to carry the same study-area boundary or registration corners into both the QGIS and Rhino drawings, and use them to align the graphics in Illustrator.
 
-
 ### Option B — Bring OpenStreetMap vectors into Grasshopper with Heron
 
 **OpenStreetMap (OSM)** describes geographic features such as roads, buildings, parks and waterways. Heron can read OSM vector data and convert it into Rhino geometry.
@@ -54,8 +51,6 @@ Check that the same Earth Anchor Point and geographic reference are used for bot
 
 OSM gives you considerable control over linework, but it also introduces decisions about feature filtering and styling. Do not import every available object merely because it exists.
 
-
-
 ### Option C — Use aerial imagery
 
 An aerial image can make the relationship between the artificial topography and the physical city immediately recognisable. However, an ordinary JPEG does not automatically carry enough georeferencing information to position itself accurately.
@@ -63,7 +58,6 @@ An aerial image can make the relationship between the artificial topography and 
 Use an image with a **known geographic extent**, preferably exported from a QGIS layout or obtained as an appropriately georeferenced raster. Heron supports georeferenced raster imports, but whether an image can be positioned directly depends on its accompanying spatial information. See [Heron Import Raster](https://grasshopperdocs.com/components/heron/importRaster.html).
 
 Place the image on a flat surface or keep it as a separate Illustrator background, ensuring that its corners match the same study-area registration points. The archive contains `Rhino/assets/aerial_0.jpg` as a visual reference, but do not assume it is georeferenced or matches a newly collected study extent.
-
 
 ## 5.3 Generate contour lines in Grasshopper
 
@@ -84,10 +78,6 @@ For example, if your remapped landscape extends from 0 to 200 Rhino metres, try 
 Preview the curves with the surface temporarily hidden. Are the contours concentrated around peaks? Do they form recognisable rings or bands? Reduce the interval for finer linework or increase it if the drawing becomes too dense.
 
 A technical distinction matters here: **normal contour curves remain at their respective Z elevations**. They are not automatically a flat map. We will flatten or project them when preparing the two-dimensional drawing.
-
-
-
-
 
 ## 5.4 Experiment with one highlighted contour
 
@@ -123,8 +113,6 @@ Bake the geometry you actually intend to keep. In Grasshopper, the standard way 
 
 Hide the Grasshopper previews after baking and inspect the result in Rhino. Avoid baking repeatedly into the same layers without checking for duplicates. Save your Rhino document.
 
-
-
 ## 5.6 Make a two-dimensional drawing
 
 We will now translate the three-dimensional geometry into a drawing suitable for Illustrator.
@@ -146,8 +134,6 @@ The resulting curves reflect the **chosen viewpoint**, so changing the camera ca
 For a plan of equal-value contour lines, use the actual contour curves generated in Grasshopper. Since those curves sit at different elevations, make **flat copies projected to World XY** (or use an equivalent, checked projection workflow). Keep the original 3D contours unchanged.
 
 This produces a top-down graphic in which the contour shapes retain their geographic X/Y positions and can align with streets or a background map. **Do not rely on Make2D alone to generate contours that were never computed.**
-
-
 
 ## 5.7 Export the drawing to Illustrator
 
@@ -173,11 +159,9 @@ Add a concise legend explaining that the heightfield represents **counts of geol
 
 Also include a short source note identifying Flickr as the platform and the date of collection. Credit map or imagery sources according to their licences.
 
-<!-- @ChatGPT: add this image: "C:\Users\VincentNowak\Dropbox\UCL RC15 Skill Resources\RC15-Resources\tutorials\mapping-and-spatial-analysis\sentiment-landscapes\Images\Heightfield 1.png"-->
+![Golden contour lines trace peaks above a dark street map in an oblique view](Images/Heightfield%201.png)
 
-
-
-
+*Follow a contour around one peak. Where can you still read the streets beneath it?*
 
 ## 5.9 Review what the landscape reveals — and what it does not
 
@@ -196,5 +180,3 @@ Your complete workflow is now:
 **Flickr point locations → QGIS grid counts → centroid CSV → Heron X/Y coordinates → Grasshopper Z values → continuous surface → contour curves → Rhino 2D drawing → Illustrator composition.**
 
 That same process can be adapted to other geographical datasets. An optional later extension will explore how to enrich point records with additional numerical attributes — for example, photograph favourites — and how to aggregate **averages** instead of simply counting observations.
-
-
