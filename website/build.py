@@ -50,6 +50,23 @@ for line in (ROOT/'README.md').read_text(encoding='utf-8').splitlines():
 if not catalogue:
     raise SystemExit('No public tutorial entries found in README.md')
 published = {unquote(x[1]):page_path(x[1]) for items in catalogue.values() for x in items if (ROOT/unquote(x[1])).is_file()}
+# Keep the five public lessons in Atlas, without publishing archive notes or drafts.
+density = PREFIX + 'sentiment-landscapes/'
+series = {
+    density + 'README.md': [
+        ('1. From points to landscapes', '01-introduction.md'),
+        ('2. Collecting Flickr data', '02-collecting-flickr-data.md'),
+        ('3. Spatial density in QGIS', '03-spatial-density-qgis.md'),
+        ('4. Landscape in Grasshopper', '04-grasshopper-landscape.md'),
+        ('5. From Rhino to Illustrator', '05-representing-the-landscape.md'),
+    ]
+}
+for overview, lessons in series.items():
+    if overview in published:
+        for _, filename in lessons:
+            source = posixpath.join(posixpath.dirname(overview), filename)
+            published[source] = source
+
 def card(item, origin):
     title,path,desc,image = item
     if unquote(path) in published:
@@ -107,7 +124,17 @@ for original, staged in published.items():
 nav = [{'Atlas of Methods':'index.md'}]
 for name, items in catalogue.items():
     children = [{'Collection': chapter_path(name)}]
-    children += [{title:published[unquote(path)]} for title,path,desc,image in items if unquote(path) in published]
+    for title, path, desc, image in items:
+        source = unquote(path)
+        if source not in published:
+            continue
+        if source in series:
+            pages = [{'Overview': published[source]}]
+            pages.extend({label: posixpath.join(posixpath.dirname(source), filename)}
+                         for label, filename in series[source])
+            children.append({title: pages})
+        else:
+            children.append({title: published[source]})
     nav.append({name:children})
 template = (ROOT/'website'/'mkdocs.yml').read_text(encoding='utf-8')
 (ROOT/'website'/'mkdocs.generated.yml').write_text(template.rstrip()+'\nnav: '+json.dumps(nav, ensure_ascii=False)+'\n', encoding='utf-8')
